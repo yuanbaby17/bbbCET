@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>收藏夹 - 豹豹宝四六级背单词</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #000000;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .dark-mode {
+            background-color: #222222;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .border-box {
+            background: #333333;
+            border-color: #444444;
+            color: #FFFFFF;
+        }
+
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-bottom: 1px solid #999;
+            z-index: 1000;
+        }
+        .dark-mode .top-navbar {
+            background: #222222;
+            border-bottom: 1px solid #444444;
+        }
+        .dark-mode .font-lg {
+            color: #FFFFFF;
+        }
+        .dark-mode .text-secondary {
+            color: #CCCCCC;
+        }
+        .dark-mode .text-primary {
+            color: #FFFFFF;
+        }
+        .dark-mode h1 {
+            color: #FFFFFF;
+        }
+
+        /* 词库名称标签夜间模式 */
+        .dark-mode .text-xs[style*="background: #f0f0f0"] {
+            background: #444444 !important;
+            color: #FFFFFF !important;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+            padding-top: 80px;
+        }
+        .border-box {
+            border: 1px solid #999999;
+            border-radius: 8px;
+            background: #FFFFFF;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+        .dark-mode .border-box {
+            background: #333333;
+            border-color: #444444;
+            color: #FFFFFF;
+        }
+        .dark-mode .border-box strong {
+            color: #FFFFFF;
+        }
+
+        .p-10 {
+            padding: 40px;
+        }
+
+        .p-8 {
+            padding: 32px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-0 {
+            margin-bottom: 0;
+        }
+
+        .mb-1 {
+            margin-bottom: 4px;
+        }
+
+        .mb-2 {
+            margin-bottom: 8px;
+        }
+
+        .mb-3 {
+            margin-bottom: 12px;
+        }
+
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+
+        .mb-6 {
+            margin-bottom: 24px;
+        }
+
+        .mb-8 {
+            margin-bottom: 32px;
+        }
+
+        .mt-4 {
+            margin-top: 16px;
+        }
+
+        .mt-6 {
+            margin-top: 24px;
+        }
+
+        .font-bold {
+            font-weight: bold;
+        }
+
+        .font-xl {
+            font-size: 1.25rem;
+            line-height: 1.2;
+        }
+
+        .text-secondary {
+            color: #666666;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* 结果页面统计数字样式 - 黑白风格 */
+        .result-stat-success,
+        .result-stat-error,
+        .result-stat-accuracy {
+            font-size: 36px;
+            color: #000000; /* 日间模式：黑色 */
+        }
+
+        /* 夜间模式下的结果页面样式 */
+        body.dark-mode .result-stat-success,
+        body.dark-mode .result-stat-error,
+        body.dark-mode .result-stat-accuracy {
+            color: #FFFFFF; /* 夜间模式：白色 */
+        }
+
+        .flex {
+            display: flex;
+            gap: 8px;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .gap-2 {
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: #000000;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 4px;
+        }
+        .btn:hover { background: #F5F5F5; }
+        .btn.active { background: #000000; color: #FFFFFF; }
+
+        /* 夜间模式按钮样式 */
+        .dark-mode .btn {
+            background: #FFFFFF;
+            color: #000000;
+            border-color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        .dark-mode .btn:hover {
+            background: #F5F5F5;
+            border-color: #F5F5F5;
+        }
+
+        .dark-mode .btn.active {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: #000000;
+        }
+        .btn-simple {
+            background: #FFFFFF;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: #000000;
+            cursor: pointer;
+            font-size: 14px;
+            min-width: 80px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        .btn-simple:hover { background: #F5F5F5; }
+        .btn-simple.active { background: #000000; color: #FFFFFF; }
+        .dark-mode .btn-simple {
+            background: #333333;
+            border-color: #444444;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .btn-simple:hover {
+            background: #444444;
+        }
+
+        .dark-mode .btn-simple.active {
+            background: #FFFFFF;
+            color: #000000;
+            border-color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        /* 选项按钮 */
+        .option-btn {
+            width: 100%;
+            padding: 16px;
+            margin: 8px 0;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            background: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+            text-align: left;
+            color: #000000;
+        }
+
+        .option-btn:hover {
+            background: #F5F5F5;
+        }
+
+        .option-btn.correct {
+            background: #F5F5F5;
+            border-color: #000000;
+        }
+
+        .option-btn.wrong {
+            background: #FFF5F5;
+            border-color: #CCCCCC;
+            color: #999999;
+            text-decoration: line-through;
+        }
+
+        .dark-mode .option-btn {
+            background: #222222;
+            border-color: #666666;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .option-btn:hover {
+            background: #333333;
+        }
+
+        .dark-mode .option-btn.correct {
+            background: #4CAF50;
+            border-color: #4CAF50;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .option-btn.wrong {
+            background: #F44336;
+            border-color: #F44336;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .option-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* 选择题反馈文本样式 */
+        .choice-feedback-correct {
+            color: #4CAF50;
+        }
+
+        .choice-feedback-wrong {
+            color: #999999;
+        }
+
+        /* 夜间模式测试页面答案区域 */
+        .dark-mode #favRandomAnswer {
+            background: #2A2A2A !important;
+            border: 1px solid #555555;
+        }
+
+        /* 听写题答案框 - 深色背景,方便阅读 */
+        .dark-mode #favDictationResult {
+            background: #3A3A3A !important;
+            border: 1px solid #4A4A4A;
+        }
+
+        /* 拼写题答案框 - 日间和夜间模式都不要框框 */
+        #favSpellingResult {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        /* 选择题答案夜间模式 - 不要框框,只要文字 */
+        .dark-mode #favChoiceFeedback {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        .favorite-item {
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #FFFFFF;
+        }
+        .dark-mode .favorite-item {
+            background: #333333;
+            border-color: #444444;
+        }
+        .dark-mode .favorite-item strong {
+            color: #FFFFFF;
+        }
+        .dark-mode .favorite-item > div:last-child {
+            color: #FFFFFF;
+        }
+        .dark-mode .definition-text {
+            color: #FFFFFF;
+        }
+
+        /* 随机抽查按钮默认样式 - 极简黑白风 */
+        button[onclick="markFavoriteRandomWord(true)"].btn-simple,
+        button[onclick="markFavoriteRandomWord(false)"].btn-simple {
+            background: #F5F5F5;
+            border: 1px solid #999999;
+            color: #333333;
+            transition: background 0.2s ease;
+        }
+
+        /* 随机抽查按钮选中状态 - 日间模式（和btn-primary一样的黑色） */
+        button[onclick="markFavoriteRandomWord(true)"].btn-simple.random-btn-selected,
+        button[onclick="markFavoriteRandomWord(false)"].btn-simple.random-btn-selected {
+            background: #000000 !important;
+            border: 1px solid #000000 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* 夜间模式下的随机抽查按钮 - 默认状态 */
+        .dark-mode button[onclick="markFavoriteRandomWord(true)"].btn-simple,
+        .dark-mode button[onclick="markFavoriteRandomWord(false)"].btn-simple {
+            background: #333333;
+            border: 1px solid #555555;
+            color: #AAAAAA;
+        }
+
+        /* 夜间模式下的随机抽查按钮 - 选中状态（和btn-primary一样的白色） */
+        .dark-mode button[onclick="markFavoriteRandomWord(true)"].btn-simple.random-btn-selected,
+        .dark-mode button[onclick="markFavoriteRandomWord(false)"].btn-simple.random-btn-selected {
+            background: #FFFFFF !important;
+            border: 1px solid #FFFFFF !important;
+            color: #000000 !important;
+        }
+
+        .flex { display: flex; gap: 8px; }
+        .font-bold { font-weight: bold; }
+        .font-lg { font-size: 18px; }
+        .font-xl { font-size: 20px; }
+        .text-xs { font-size: 12px; }
+        .text-sm { font-size: 14px; }
+        .text-secondary { color: #666666; }
+        .text-primary { color: #000000; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: 8px; }
+        .gap-4 { gap: 16px; }
+        .p-2 { padding: 8px; }
+        .p-4 { padding: 16px; }
+        .p-6 { padding: 24px; }
+
+        h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #000000;
+            text-align: center;
+        }
+
+        /* 测试界面样式 */
+        .test-nav-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .test-nav-btn.active {
+            background: #000000;
+            color: #FFFFFF;
+            border: 2px solid #000000;
+            font-weight: bold;
+        }
+
+        .dark-mode .test-nav-btn {
+            background: #333333;
+            color: #CCCCCC;
+            border: 1px solid #444444;
+        }
+
+        .btn-primary {
+            background: #000000;
+            border: 1px solid #000000;
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: #FFFFFF;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            min-width: 80px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #333333;
+            border-color: #333333;
+        }
+
+        .btn-primary:active {
+            background: #333333;
+            border-color: #333333;
+        }
+
+        .dark-mode .test-nav-btn.active {
+            background: #FFFFFF;
+            color: #000000;
+            border: 1px solid #FFFFFF;
+            font-weight: bold;
+        }
+
+        .dark-mode .btn-primary {
+            background: #FFFFFF;
+            border-color: #FFFFFF;
+            color: #000000;
+        }
+
+        .dark-mode .btn-primary:hover {
+            background: #F5F5F5;
+            border-color: #F5F5F5;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999999;
+        }
+        .empty-state h2 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: #666666;
+        }
+        .dark-mode .empty-state h2 {
+            color: #CCCCCC;
+        }
+        .empty-state p {
+            font-size: 16px;
+            color: #999999;
+        }
+
+        /* 模态框 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .modal-message {
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .modal-btn-cancel {
+            background: #F5F5F5;
+            color: #000000;
+            border: 1px solid #999;
+        }
+        .modal-btn-confirm {
+            background: #000000;
+            color: #FFFFFF;
+        }
+        .dark-mode .modal-btn-cancel {
+            background: #444444;
+            color: #FFFFFF;
+            border-color: #666;
+        }
+        .dark-mode .modal-btn-confirm {
+            background: #FFFFFF;
+            color: #000000;
+        }
+
+        /* 收藏按钮样式 */
+        .fav-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            background: transparent;
+            border: 1px solid #999;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .dark-mode .fav-btn {
+            background: transparent;
+            border-color: #666;
+            color: #FFFFFF;
+        }
+
+        /* ==================== 统一的星星收藏按钮样式 ==================== */
+        .star-favorite-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: all 0.2s ease;
+        }
+
+        /* 网格布局 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+        }
+
+        /* SVG 图标容器 */
+        .star-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+        }
+
+        /* SVG 路径样式 - 固定金色边框 */
+        .star-icon path {
+            transition: all 0.2s ease;
+            stroke-width: 1.5;
+            stroke: #FFD700;
+        }
+
+        /* 未收藏状态 - 金色边框 + 透明填充 */
+        .star-favorite-btn:not(.active) .star-icon path {
+            fill: none;
+            stroke: #FFD700;
+            stroke-width: 1.5;
+        }
+
+        /* 已收藏状态 - 金色填充 + 金色边框（填满边框） */
+        .star-favorite-btn.active .star-icon path {
+            fill: #FFD700;
+            stroke: #FFD700;
+            stroke-width: 1.5;
+        }
+
+        /* 夜间模式 - 未收藏状态 */
+        .dark-mode .star-favorite-btn:not(.active) .star-icon path {
+            stroke: #FFD700;
+        }
+
+        /* 夜间模式 - 已收藏状态 */
+        .dark-mode .star-favorite-btn.active .star-icon path {
+            fill: #FFD700;
+            stroke: #FFD700;
+        }
+
+        /* 夜间模式 - 测试模式导航栏背景 */
+        .dark-mode .test-nav-container {
+            background: #2A2A2A !important;
+        }
+
+        /* 夜间模式 - 测试模式导航按钮样式 */
+        .dark-mode .test-nav-container .btn-simple {
+            background: transparent !important;
+            border-color: #666666 !important;
+            color: #CCCCCC !important;
+        }
+
+        .dark-mode .test-nav-container .btn-simple:hover {
+            background: #333333 !important;
+        }
+
+        /* 夜间模式 - 测试模式导航按钮active状态 */
+        .dark-mode .test-nav-container .btn-simple.active {
+            background: #FFFFFF !important;
+            color: #000000 !important;
+            border-color: #FFFFFF !important;
+        }
+
+        .input-simple {
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 14px;
+            background: #F5F5F5;
+            color: #000000;
+        }
+        .input-simple:focus {
+            background: #EEEEEE;
+        }
+        .dark-mode .input-simple {
+            background: #2A2A2A;
+            border-color: #666666;
+            color: #FFFFFF;
+        }
+        .dark-mode .input-simple:focus {
+            background: #333333;
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #FFFFFF;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 24px;
+            width: 500px;
+            max-width: calc(100% - 48px);
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* 手机端适配 */
+        @media (max-width: 768px) {
+            /* 减小主内容区内边距 */
+            .container {
+                padding: 16px !important;
+                padding-top: 70px !important;
+            }
+
+            /* 按钮优化 */
+            .btn-simple,
+            .btn-primary {
+                padding: 8px 12px !important;
+                font-size: 14px !important;
+                min-width: 60px !important;
+            }
+
+            /* 导航栏优化 - 减小红红书标签左边距 */
+            #topNavbar span.text-xs[style*="margin-left"] {
+                margin-left: 1px !important;
+            }
+
+            /* 词库卡片优化 */
+            .border-box {
+                padding: 12px !important;
+            }
+
+            /* 网格布局 - 手机上单列 */
+            .grid-2 {
+                grid-template-columns: 1fr !important;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr !important;
+            }
+
+            .modal-content {
+                width: 100%;
+                max-width: calc(100% - 32px);
+                padding: 20px;
+                margin: 16px;
+            }
+
+            /* 测试页面导航按钮 - 手机端显示两个字 */
+            .test-nav-btn .desktop-text {
+                display: none !important;
+            }
+
+            .test-nav-btn .mobile-text {
+                display: inline !important;
+            }
+
+            /* 测试页面导航按钮样式优化 */
+            .test-nav-btn {
+                font-size: 13px !important;
+                padding: 8px 10px !important;
+                white-space: nowrap !important;
+            }
+        }
+
+        /* 手机端优化 - 767px及以下 */
+        @media (max-width: 767px) {
+            /* 按钮区域固定在答案下方 */
+            #favRandomTestMode .border-box {
+                padding-bottom: 16px !important;
+            }
+
+            /* 按钮区域固定位置 */
+            #favRandomTestMode .border-box > div[style*="margin-top: auto"] {
+                margin-top: 0 !important;
+                position: absolute !important;
+                bottom: 60px !important;
+                left: 0 !important;
+                right: 0 !important;
+            }
+
+            /* 答案区域的父容器固定高度 */
+            #favRandomTestMode .border-box > div[style*="display: flex"][style*="justify-content: center"] {
+                min-height: 120px !important;
+            }
+
+            /* 随机抽查按钮样式 - 单行紧凑布局 */
+            #favRandomActions {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                gap: 4px !important;
+                padding: 0 8px !important;
+                justify-content: space-between !important;
+            }
+
+            #favRandomActions button {
+                font-size: 14px !important;
+                padding: 10px 6px !important;
+                flex: 1 !important;
+                line-height: 1.2 !important;
+                height: auto !important;
+                box-sizing: border-box !important;
+                border-radius: 8px !important;
+                white-space: nowrap !important;
+            }
+
+            /* 保持标题字体大小，不缩小 */
+            .border-box .font-xl {
+                font-size: 20px !important;
+            }
+
+            /* 缩小按钮间距 */
+            .border-box .flex.gap-2 {
+                gap: 4px !important;
+            }
+        }
+
+        .dark-mode .modal-content {
+            background: #222222;
+        }
+
+        /* 分页组件样式 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            padding: 16px;
+        }
+
+        .pagination-btn {
+            padding: 8px 12px;
+            border: 1px solid #999999;
+            border-radius: 6px;
+            background: #FFFFFF;
+            color: #000000;
+            cursor: pointer;
+            font-size: 14px;
+            min-width: 40px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: #F5F5F5;
+        }
+
+        .pagination-btn.active {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: #000000;
+            font-weight: bold;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .dark-mode .pagination-btn {
+            background: #333333;
+            border-color: #666666;
+            color: #CCCCCC;
+        }
+
+        .dark-mode .pagination-btn:hover:not(:disabled) {
+            background: #444444;
+        }
+
+        .dark-mode .pagination-btn.active {
+            background: #FFFFFF;
+            color: #000000;
+            border-color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        .pagination-info {
+            color: #666666;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        .dark-mode .pagination-info {
+            color: #CCCCCC;
+        }
+
+        /* 平板设备 - 调整选择题布局，整体上移，按钮离底部有距离 */
+        @media (min-width: 600px) and (max-width: 1200px) {
+            #favChoiceTestMode .border-box.p-10 {
+                padding-top: 20px !important;
+                padding-bottom: 20px !important;
+            }
+
+            #favChoiceTestMode .border-box.p-10 > div[style*="flex: 1"] {
+                justify-content: center !important;
+                flex: 0.8 !important;
+            }
+
+            #favChoiceNavigation {
+                margin-bottom: 50px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div id="topNavbar" class="top-navbar">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px;">
+            <div class="flex justify-between items-center">
+                <!-- 左上角品牌标识 -->
+                <div class="flex items-center gap-2">
+                    <span style="font-size: 24px; color: #999999;">📖</span>
+                    <span class="font-bold font-lg">四六级助手</span>
+                    <span class="text-xs text-secondary" style="margin-left: 4px;">小红书·豹豹宝</span>
+                </div>
+                <!-- 右侧功能按钮 -->
+                <div class="flex gap-2">
+                    <button id="darkModeIcon" onclick="toggleDarkMode()" class="btn-simple">🌙</button>
+                    <button onclick="showHelp()" class="btn-simple">❓</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <!-- 返回首页按钮在导航栏下方 -->
+        <div class="flex justify-between items-center" style="margin-bottom: 16px;">
+            <div id="backToHomeBtn">
+                <button onclick="location.href='index.html'" class="btn-simple">🏠 返回首页</button>
+            </div>
+            <h1 class="font-xl" style="margin: 0; flex: 1; text-align: center;">收藏夹</h1>
+            <div style="display: flex; gap: 8px;">
+                <button id="clearFavoritesBtn" onclick="clearAllFavorites()" class="btn-simple" style="color: #dc3545; padding: 8px 16px; white-space: nowrap;">🗑️ 清空</button>
+            </div>
+        </div>
+
+        <div class="border-box">
+            <div class="flex justify-between items-center">
+                <strong>收藏统计：<span id="totalCount">0</span> 个单词</strong>
+                <button onclick="testAllFavorites()" class="btn-primary" style="padding: 10px 24px; font-size: 15px;">📝 开始测试</button>
+            </div>
+        </div>
+
+        <div class="border-box">
+            <div class="flex items-center gap-2">
+                <strong>筛选词库：</strong>
+                <button id="btn-all" class="btn-simple active" onclick="filterFavorites('all')">全部</button>
+                <button id="btn-cet4" class="btn-simple" onclick="filterFavorites('cet4')">四级</button>
+                <button id="btn-cet6" class="btn-simple" onclick="filterFavorites('cet6')">六级</button>
+            </div>
+        </div>
+
+        <!-- 自定义确认框 -->
+        <div id="confirmModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3 id="modalTitle" class="modal-title">确认操作</h3>
+                <p id="modalMessage" class="modal-message"></p>
+                <div class="modal-buttons">
+                    <button onclick="closeModal()" class="modal-btn modal-btn-cancel">取消</button>
+                    <button id="modalConfirmBtn" class="modal-btn modal-btn-confirm">确定</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 自定义提示框 -->
+        <div id="alertModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3 id="alertTitle" class="modal-title">提示</h3>
+                <p id="alertMessage" class="modal-message"></p>
+                <div class="modal-buttons">
+                    <button onclick="closeAlertModal()" class="modal-btn modal-btn-confirm">确定</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="favoritesList">
+            <!-- 收藏列表将通过 JavaScript 动态加载 -->
+        </div>
+
+        <!-- 分页组件 -->
+        <div id="pagination" class="pagination" style="display: none;">
+            <button id="firstPageBtn" class="pagination-btn" onclick="goToPage(1)">⏮</button>
+            <button id="prevPageBtn" class="pagination-btn" onclick="goToPage(currentPage - 1)">◀</button>
+            <div id="pageNumbers" style="display: flex; gap: 8px;"></div>
+            <button id="nextPageBtn" class="pagination-btn" onclick="goToPage(currentPage + 1)">▶</button>
+            <button id="lastPageBtn" class="pagination-btn" onclick="goToPage(totalPages)">⏭</button>
+            <span id="paginationInfo" class="pagination-info"></span>
+        </div>
+
+        <!-- 空状态 -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <h2>还没有收藏任何单词</h2>
+            <p>在学习过程中点击⭐收藏按钮即可收藏单词</p>
+            <button onclick="location.href='index.html'" class="btn-simple" style="margin-top: 16px;">去学习单词</button>
+        </div>
+
+        <!-- 测试界面（默认隐藏） -->
+        <div id="favoriteTestInterface" style="display: none;">
+            <!-- 测试模式导航 -->
+            <div class="mb-4 test-nav-container" style="background: #F5F5F5; padding: 12px; border-radius: 8px;">
+                <div style="display: flex; gap: 8px; justify-content: space-between;">
+                    <button id="favNavChoice" class="btn-simple test-nav-btn" onclick="switchFavoriteTestMode('choice')" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">📝 选择题</span>
+                        <span class="mobile-text" style="display: none;">📝 选择</span>
+                    </button>
+                    <button id="favNavRandom" class="btn-simple test-nav-btn" onclick="switchFavoriteTestMode('random')" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">🎲 随机抽查</span>
+                        <span class="mobile-text" style="display: none;">🎲 随机</span>
+                    </button>
+                    <button id="favNavDictation" class="btn-simple test-nav-btn" onclick="switchFavoriteTestMode('dictation')" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">🎧 听写题</span>
+                        <span class="mobile-text" style="display: none;">🎧 听写</span>
+                    </button>
+                    <button id="favNavSpelling" class="btn-simple test-nav-btn" onclick="switchFavoriteTestMode('spelling')" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">✍️ 拼写题</span>
+                        <span class="mobile-text" style="display: none;">✍️ 拼写</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 测试进度 -->
+            <div class="mb-6">
+                <div class="flex justify-between items-center">
+                    <button onclick="exitFavoriteTest()" class="btn-simple" style="min-width: 100px;">← 返回收藏夹</button>
+                    <div class="text-center" style="flex: 1; text-align: center;">
+                        <h2 id="favoriteTestTitle" class="font-bold font-xl mb-2" style="margin: 0;">收藏测试</h2>
+                        <span class="text-secondary" id="favoriteTestProgress" style="display: block;">本次测试：1/0 题</span>
+                    </div>
+                    <div style="width: 100px;"></div>
+                </div>
+            </div>
+
+            <!-- 选择题测试模式 -->
+            <div id="favChoiceTestMode">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <button id="favFavoriteBtn" onclick="toggleFavoriteFavorite()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 题目和选项区域 -->
+                    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <h3 id="favChoiceWord" class="font-bold" style="font-size: 32px; margin-bottom: 10px;"></h3>
+                        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px;">
+                            <p id="favChoicePartOfSpeech" class="text-secondary" style="margin: 0 8px 0 0; font-size: 14px;"></p>
+                            <p id="favChoicePhonetic" class="text-secondary" style="margin: 0; font-size: 14px;"></p>
+                        </div>
+                        <button onclick="playFavoriteChoicePronunciation()" class="btn-simple mb-4" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                        <div id="favChoiceOptions" style="width: 100%; max-width: 450px; margin-bottom: 10px;"></div>
+                    </div>
+                    <!-- 答案区域 - 固定高度，始终占用空间 -->
+                    <div style="height: 90px;">
+                        <div id="favChoiceFeedback" style="visibility: hidden; height: 90px; padding: 4px 0 12px 0; text-align: center;">
+                            <p id="favChoiceFeedbackText" class="font-bold mb-1" style="font-size: 22px;"></p>
+                            <p id="favChoiceCorrectAnswer" class="text-secondary mb-0"></p>
+                        </div>
+                    </div>
+                    <!-- 导航按钮 -->
+                    <div id="favChoiceNavigation" style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center; margin-bottom: 30px;">
+                        <button onclick="prevFavoriteChoiceQuestion()" class="btn-simple">⬅️ 上一题</button>
+                        <button onclick="nextFavoriteChoiceQuestion()" class="btn-simple">➡️ 下一题</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 随机抽查测试模式 -->
+            <div id="favRandomTestMode" class="hidden">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <!-- 收藏按钮（右上角） -->
+                    <button id="favRandomFavoriteBtn" onclick="toggleFavoriteRandom()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 内容区域 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; padding-top: 80px;">
+                        <h3 id="favRandomWord" class="font-bold" style="font-size: 36px; margin-bottom: 16px;"></h3>
+                        <p id="favRandomPhonetic" class="text-secondary mb-6"></p>
+                        <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 24px;">
+                            <button onclick="playFavoriteRandomPronunciation()" class="btn-simple" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                            <button onclick="showFavoriteRandomAnswer()" class="btn-primary">显示答案</button>
+                        </div>
+                    </div>
+                    <!-- 答案区域 - 固定高度，居中显示 -->
+                    <div style="display: flex; justify-content: center; margin-bottom: 24px;">
+                        <div id="favRandomAnswer" class="hidden" style="padding: 16px; background: #F5F5F5; border-radius: 8px; width: 100%; max-width: 400px; min-height: 80px; text-align: center;">
+                            <p id="favRandomPartOfSpeech" class="text-secondary mb-2" style="font-size: 14px;"></p>
+                            <p id="favRandomDefinition" class="font-bold mb-0" style="font-size: 18px;"></p>
+                        </div>
+                    </div>
+                    <!-- 按钮区域 -->
+                    <div style="margin-top: auto;">
+                        <div id="favRandomActions" class="hidden" style="display: none; gap: 8px; justify-content: center;">
+                            <button onclick="prevFavoriteRandomWord()" class="btn-simple">⬅️ 上一题</button>
+                            <button id="masteredBtn" onclick="markFavoriteRandomWord(true)" class="btn-simple">✅ 已掌握</button>
+                            <button id="notMasteredBtn" onclick="markFavoriteRandomWord(false)" class="btn-simple">❌ 未掌握</button>
+                            <button id="nextBtn" onclick="nextFavoriteRandomWord()" class="btn-simple">➡️ 下一个</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 听写测试模式 -->
+            <div id="favDictationTestMode" class="hidden">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <!-- 收藏按钮（右上角） -->
+                    <button id="favDictationFavoriteBtn" onclick="toggleFavoriteDictation()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 内容区域 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
+                        <div class="mb-6" style="margin-top: 40px;">
+                            <button onclick="playFavoriteDictationPronunciation()" class="btn-simple" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                        </div>
+                        <input type="text" id="favDictationInput" class="input-simple" style="max-width: 300px; text-align: center; font-size: 24px; padding: 12px;" placeholder="输入单词拼写...">
+                    </div>
+                    <!-- 固定高度spacer，补偿听写题缺少的定义和词性文字，确保按键位置和拼写题完全一致 -->
+                    <div style="height: 50px;"></div>
+                    <!-- 答案区域 - 固定高度，居中显示，占用固定空间 -->
+                    <div style="display: flex; justify-content: center; height: 200px;">
+                        <div id="favDictationResult" style="visibility: hidden; height: 200px; padding: 20px; background: #F5F5F5; border-radius: 8px; width: 100%; max-width: 400px; text-align: center;">
+                            <p id="favDictationFeedback" class="font-bold mb-3" style="font-size: 18px;"></p>
+                            <p id="favDictationCorrectAnswer" class="text-secondary mb-0" style="font-size: 16px;"></p>
+                        </div>
+                    </div>
+                    <!-- 额外间距，增加答案框和按钮之间的距离 -->
+                    <div style="height: 30px;"></div>
+                    <!-- 按钮区域 - 固定在底部 -->
+                    <div style="margin-top: 60px; margin-bottom: 40px;">
+                        <!-- 提交按钮 - 固定高度 -->
+                        <div style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="submitFavoriteDictation()" class="btn-primary">提交</button>
+                        </div>
+                        <!-- 导航按钮 - 固定高度 -->
+                        <div id="favDictationNavigation" style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="prevFavoriteDictationWord()" class="btn-simple">⬅️ 上一题</button>
+                            <button onclick="nextFavoriteDictationWord()" class="btn-simple">➡️ 下一题</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 拼写题测试模式 -->
+            <div id="favSpellingTestMode" class="hidden">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <button id="favSpellingFavoriteBtn" onclick="toggleFavoriteSpelling()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 内容区域 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 25px;">
+                        <!-- 定义和词性横向排列 -->
+                        <div style="display: flex; align-items: center; gap: 16px; margin-top: 30px; margin-bottom: 35px;">
+                            <p id="favSpellingPartOfSpeech" class="text-secondary mb-0" style="font-size: 18px;"></p>
+                            <p id="favSpellingDefinition" class="font-bold mb-0" style="font-size: 28px;"></p>
+                        </div>
+                        <div style="margin-bottom: 35px;">
+                            <button onclick="playFavoriteSpellingPronunciation()" class="btn-simple" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                        </div>
+                        <input type="text" id="favSpellingInput" class="input-simple" style="max-width: 300px; text-align: center; font-size: 24px; padding: 12px;" placeholder="输入单词拼写...">
+                    </div>
+                    <!-- 答案区域 - 固定高度，居中显示，占用固定空间 -->
+                    <div style="display: flex; justify-content: center; height: 120px;">
+                        <div id="favSpellingResult" style="visibility: hidden; height: 120px; padding: 16px; background: #F5F5F5; border-radius: 8px; width: 100%; max-width: 400px; text-align: center;">
+                            <p id="favSpellingFeedback" class="font-bold mb-2" style="font-size: 20px;"></p>
+                            <p id="favSpellingCorrectAnswer" class="text-secondary mb-0" style="font-size: 16px;"></p>
+                        </div>
+                    </div>
+                    <!-- 额外间距，增加答案框和按钮之间的距离 -->
+                    <div style="height: 40px;"></div>
+                    <!-- 按钮区域 - 固定在底部 -->
+                    <div style="margin-top: 50px; margin-bottom: 50px;">
+                        <!-- 提交按钮 - 固定高度 -->
+                        <div style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="submitFavoriteSpelling()" class="btn-primary">提交</button>
+                        </div>
+                        <!-- 导航按钮 - 固定高度 -->
+                        <div id="favSpellingNavigation" style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="prevFavoriteSpellingWord()" class="btn-simple">⬅️ 上一题</button>
+                            <button onclick="nextFavoriteSpellingWord()" class="btn-simple">➡️ 下一题</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 测试结果 -->
+            <div id="favTestResult" class="hidden">
+                <div class="border-box p-8 text-center">
+                    <h3 class="font-bold mb-6" style="font-size: 28px;">测试完成！</h3>
+                    <div class="grid-3 mb-8">
+                        <div class="border-box p-4">
+                            <p class="font-bold result-stat-success" id="favResultMastered">0</p>
+                            <p class="text-secondary">已掌握</p>
+                        </div>
+                        <div class="border-box p-4">
+                            <p class="font-bold result-stat-error" id="favResultNotMastered">0</p>
+                            <p class="text-secondary">未掌握</p>
+                        </div>
+                        <div class="border-box p-4">
+                            <p class="font-bold result-stat-accuracy" id="favResultAccuracy">0%</p>
+                            <p class="text-secondary">正确率</p>
+                        </div>
+                    </div>
+                    <p id="favResultMessage" class="text-secondary mb-6"></p>
+                    <div id="favResultActions" class="flex gap-4 justify-center">
+                        <button onclick="exitFavoriteTest()" class="btn-simple">🗺️ 返回收藏夹</button>
+                        <button onclick="restartFavoriteTest()" class="btn-simple">🔄 再学一遍</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cet4_essential_500_data.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        let currentFilter = 'all';
+        let favoriteTestMode = null;
+
+        // 分页相关变量
+        let currentPage = 1;
+        const pageSize = 10;
+        let totalPages = 1;
+
+        // 测试相关变量
+        let favoriteTestWords = [];
+        let favoriteTestCurrentIndex = 0;
+        let favoriteTestCurrentMode = 'choice';
+        let favoriteChoiceAnswers = {};
+        let favoriteDictationAnswers = {};
+        let favoriteSpellingAnswers = {};
+        let favoriteTestResults = {
+            mastered: 0,
+            notMastered: 0,
+            correct: 0,
+            total: 0
+        };
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                // 初始化夜间模式
+                if (localStorage.getItem('darkMode') === 'true') {
+                    document.body.classList.add('dark-mode');
+                    document.getElementById('darkModeIcon').textContent = '☀️';
+                }
+
+                // 加载收藏列表
+                loadFavorites();
+            } catch(e) {
+                // 如果出错，显示错误信息
+                const favoritesList = document.getElementById('favoritesList');
+                favoritesList.innerHTML = `
+                    <div style="padding: 20px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px;">
+                        <h3 style="margin: 0 0 10px 0;">❌ JavaScript错误</h3>
+                        <p style="margin: 0 0 10px 0;">错误信息: ${e.message}</p>
+                        <p style="margin: 0;">请截图并发给开发者</p>
+                    </div>
+                `;
+            }
+        });
+
+        // 键盘事件监听 - 左右键切换题目
+        document.addEventListener('keydown', function(event) {
+            // 只有在测试界面显示时才响应键盘事件
+            const testInterface = document.getElementById('favoriteTestInterface');
+            if (!testInterface || testInterface.style.display === 'none') {
+                return;
+            }
+
+            // 左键、上键、PageUp - 上一题
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowUp' || event.key === 'PageUp' ||
+                event.key === 'Left' || event.key === 'Up') { // 兼容旧版浏览器
+                event.preventDefault();
+                if (favoriteTestCurrentMode === 'choice') {
+                    prevFavoriteChoiceQuestion();
+                } else if (favoriteTestCurrentMode === 'random') {
+                    prevFavoriteRandomWord();
+                } else if (favoriteTestCurrentMode === 'dictation') {
+                    prevFavoriteDictationWord();
+                } else if (favoriteTestCurrentMode === 'spelling') {
+                    prevFavoriteSpellingWord();
+                }
+            }
+            // 右键、下键、PageDown - 下一题或显示结果
+            else if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'PageDown' ||
+                     event.key === 'Right' || event.key === 'Down') { // 兼容旧版浏览器
+                event.preventDefault();
+                // 检查是否是最后一题
+                if (favoriteTestCurrentIndex >= favoriteTestWords.length - 1) {
+                    // 最后一题：显示测试结果
+                    showFavoriteTestResult();
+                } else {
+                    // 不是最后一题：下一题
+                    if (favoriteTestCurrentMode === 'choice') {
+                        nextFavoriteChoiceQuestion();
+                    } else if (favoriteTestCurrentMode === 'random') {
+                        nextFavoriteRandomWord();
+                    } else if (favoriteTestCurrentMode === 'dictation') {
+                        nextFavoriteDictationWord();
+                    } else if (favoriteTestCurrentMode === 'spelling') {
+                        nextFavoriteSpellingWord();
+                    }
+                }
+            }
+        });
+
+        // 切换夜间模式
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+            document.getElementById('darkModeIcon').textContent = isDarkMode ? '☀️' : '🌙';
+        }
+
+        // 显示帮助
+        function showHelp() {
+            document.getElementById('helpModal').classList.add('active');
+        }
+
+        function closeHelp() {
+            document.getElementById('helpModal').classList.remove('active');
+        }
+
+        // 筛选收藏
+        function filterFavorites(filter) {
+            currentFilter = filter;
+            currentPage = 1; // 重置到第一页
+
+            // 更新按钮状态
+            document.querySelectorAll('[id^="btn-"]').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + filter).classList.add('active');
+
+            loadFavorites();
+        }
+
+        // 加载收藏列表
+        function loadFavorites() {
+            try {
+                const favoritesList = document.getElementById('favoritesList');
+                const emptyState = document.getElementById('emptyState');
+
+                // 获取所有词库的收藏
+                const allFavorites = [];
+                const vocabIds = Object.keys(vocabularies);
+
+                vocabIds.forEach(vocabId => {
+                    const vocab = vocabularies[vocabId];
+                    const favorites = Storage.getFavorites(vocabId);
+
+                    if (favorites.length > 0) {
+                        // 获取收藏的单词对象
+                        const favoriteWords = vocab.words.filter(word => favorites.includes(word.word));
+
+                        favoriteWords.forEach(word => {
+                            allFavorites.push({
+                                vocabId: vocabId,
+                                vocabName: vocab.name,
+                                word: word
+                            });
+                        });
+                    }
+                });
+
+                // 按筛选条件过滤
+                let filteredFavorites = allFavorites;
+                if (currentFilter !== 'all') {
+                    filteredFavorites = allFavorites.filter(item => {
+                        const category = vocabularies[item.vocabId].category;
+                        return category === currentFilter;
+                    });
+                }
+
+                // 按单词字母排序
+                filteredFavorites.sort((a, b) => a.word.word.localeCompare(b.word.word));
+
+                // 更新统计数量
+                document.getElementById('totalCount').textContent = filteredFavorites.length;
+
+                // 显示空状态
+                if (filteredFavorites.length === 0) {
+                    favoritesList.innerHTML = '';
+                    emptyState.style.display = 'block';
+                    document.getElementById('pagination').style.display = 'none';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+
+                // 计算分页
+                totalPages = Math.ceil(filteredFavorites.length / pageSize);
+                const startIndex = (currentPage - 1) * pageSize;
+                const endIndex = startIndex + pageSize;
+                const paginatedFavorites = filteredFavorites.slice(startIndex, endIndex);
+
+                // 渲染当前页的列表
+                favoritesList.innerHTML = paginatedFavorites.map(item => `
+                    <div class="favorite-item">
+                        <div class="flex justify-between items-start" style="margin-bottom: 8px;">
+                            <div style="flex: 1;">
+                                <div class="flex items-center gap-2" style="margin-bottom: 4px;">
+                                    <strong style="font-size: 18px;">${item.word.word}</strong>
+                                    <span class="text-xs" style="background: #f0f0f0; padding: 2px 8px; border-radius: 4px;">${item.vocabName}</span>
+                                </div>
+                                <p style="color: #666; font-size: 14px; margin-bottom: 4px;">${item.word.phonetic || ''}</p>
+                                <p class="definition-text">
+                                    ${item.word.partOfSpeech ? `<span style="color: #666; font-weight: 500;">${item.word.partOfSpeech}</span> ` : ''}
+                                    ${item.word.definition || ''}
+                                </p>
+                            </div>
+                            <div style="display: flex; align-items: center;">
+                                <button onclick="removeFavorite('${item.vocabId}', '${item.word.word}')" class="btn-simple" style="padding: 12px 24px; font-size: 14px; white-space: nowrap;">🗑️ 删除</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // 显示或隐藏分页组件
+                const paginationEl = document.getElementById('pagination');
+                if (filteredFavorites.length > pageSize) {
+                    paginationEl.style.display = 'flex';
+                    renderPagination();
+                } else {
+                    paginationEl.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('加载收藏失败:', error);
+                const favoritesList = document.getElementById('favoritesList');
+                favoritesList.innerHTML = `
+                    <div style="padding: 20px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px;">
+                        <h3 style="margin: 0 0 10px 0;">❌ 加载失败</h3>
+                        <p style="margin: 0;">错误信息: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // 分页函数
+        function goToPage(page) {
+            if (page < 1 || page > totalPages) {
+                return;
+            }
+            currentPage = page;
+            loadFavorites();
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPagination() {
+            // 更新页码按钮
+            const pageNumbersEl = document.getElementById('pageNumbers');
+            let html = '';
+
+            // 智能显示页码：最多显示5个页码按钮
+            const startPage = Math.max(1, currentPage - 2);
+            const endPage = Math.min(totalPages, startPage + 4);
+            const adjustedStartPage = Math.max(1, endPage - 4);
+
+            for (let i = adjustedStartPage; i <= endPage; i++) {
+                html += '<button class="pagination-btn' + (i === currentPage ? ' active' : '') + '" onclick="goToPage(' + i + ')">' + i + '</button>';
+            }
+
+            pageNumbersEl.innerHTML = html;
+
+            // 更新导航按钮状态
+            document.getElementById('firstPageBtn').disabled = (currentPage === 1);
+            document.getElementById('prevPageBtn').disabled = (currentPage === 1);
+            document.getElementById('nextPageBtn').disabled = (currentPage === totalPages);
+            document.getElementById('lastPageBtn').disabled = (currentPage === totalPages);
+
+            // 更新分页信息
+            document.getElementById('paginationInfo').textContent = '第 ' + currentPage + ' / ' + totalPages + ' 页';
+        }
+
+        // 删除收藏
+        function removeFavorite(vocabId, word) {
+            showConfirm('确认删除', `确定要删除 "${word}" 吗？`, () => {
+                Storage.removeFavorite(vocabId, word);
+                loadFavorites();
+            });
+        }
+
+        // 清空所有收藏
+        function clearAllFavorites() {
+            let totalCount = 0;
+            const vocabIds = Object.keys(vocabularies);
+
+            vocabIds.forEach(vocabId => {
+                const favorites = Storage.getFavorites(vocabId);
+                totalCount += favorites.length;
+            });
+
+            if (totalCount === 0) {
+                showAlert('提示', '收藏夹已经是空的了');
+                return;
+            }
+
+            showConfirm('清空收藏夹', `确定要清空所有词库的收藏吗？共 ${totalCount} 个单词，此操作不可恢复！`, () => {
+                vocabIds.forEach(vocabId => {
+                    Storage.saveFavorites(vocabId, []);
+                });
+                loadFavorites();
+                showAlert('成功', '✅ 已清空所有收藏');
+            });
+        }
+
+        // 测试所有收藏的单词（根据当前筛选条件）
+        function testAllFavorites() {
+            // 获取当前筛选条件下的收藏单词
+            const allFavorites = [];
+            const vocabIds = Object.keys(vocabularies);
+
+            vocabIds.forEach(vocabId => {
+                const vocab = vocabularies[vocabId];
+                const favorites = Storage.getFavorites(vocabId);
+
+                if (favorites.length > 0) {
+                    const favoriteWords = vocab.words.filter(word => favorites.includes(word.word));
+
+                    favoriteWords.forEach(word => {
+                        allFavorites.push({
+                            vocabId: vocabId,
+                            word: word
+                        });
+                    });
+                }
+            });
+
+            // 按筛选条件过滤
+            let filteredFavorites = allFavorites;
+            if (currentFilter !== 'all') {
+                filteredFavorites = allFavorites.filter(item => {
+                    const category = vocabularies[item.vocabId].category;
+                    return category === currentFilter;
+                });
+            }
+
+            if (filteredFavorites.length === 0) {
+                showAlert('提示', '当前筛选条件下没有收藏的单词');
+                return;
+            }
+
+            // 提取单词对象
+            favoriteTestWords = filteredFavorites.map(item => item.word);
+
+            // 打乱顺序
+            for (let i = favoriteTestWords.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [favoriteTestWords[i], favoriteTestWords[j]] = [favoriteTestWords[j], favoriteTestWords[i]];
+            }
+
+            // 初始化测试状态
+            favoriteTestCurrentIndex = 0;
+            favoriteTestCurrentMode = 'choice';
+            favoriteChoiceAnswers = {};
+            favoriteDictationAnswers = {};
+            favoriteSpellingAnswers = {};
+
+            // 重置测试结果
+            favoriteTestResults = {
+                mastered: 0,
+                notMastered: 0,
+                correct: 0,
+                total: favoriteTestWords.length
+            };
+
+            // 隐藏收藏列表，显示测试界面
+            document.getElementById('backToHomeBtn').style.display = 'none';
+            document.querySelector('h1').style.display = 'none';
+            document.getElementById('clearFavoritesBtn').style.display = 'none';
+            document.querySelectorAll('.border-box')[0].style.display = 'none'; // 统计框
+            document.querySelectorAll('.border-box')[1].style.display = 'none'; // 筛选框
+            document.getElementById('favoritesList').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('pagination').style.display = 'none';
+            document.getElementById('favoriteTestInterface').style.display = 'block';
+
+            // ✅ 隐藏结果页面（避免显示旧的结果）
+            hideFavoriteTestResult(); // 隐藏结果页面（同时清除内联样式）
+
+            // 设置初始标题
+            document.getElementById('favoriteTestTitle').textContent = '收藏夹 - 选择题测试';
+
+            // 更新导航按钮状态
+            updateFavoriteTestModeNav();
+
+            // 显示第一题
+            showFavoriteTestQuestion();
+        }
+
+        // 更新测试模式导航
+        function updateFavoriteTestModeNav() {
+            document.getElementById('favNavChoice').classList.remove('active');
+            document.getElementById('favNavRandom').classList.remove('active');
+            document.getElementById('favNavDictation').classList.remove('active');
+            document.getElementById('favNavSpelling').classList.remove('active');
+
+            if (favoriteTestCurrentMode === 'choice') {
+                document.getElementById('favNavChoice').classList.add('active');
+            } else if (favoriteTestCurrentMode === 'random') {
+                document.getElementById('favNavRandom').classList.add('active');
+            } else if (favoriteTestCurrentMode === 'dictation') {
+                document.getElementById('favNavDictation').classList.add('active');
+            } else if (favoriteTestCurrentMode === 'spelling') {
+                document.getElementById('favNavSpelling').classList.add('active');
+            }
+        }
+
+        // 隐藏结果页面的辅助函数（清除内联样式和class）
+        function hideFavoriteTestResult() {
+            const resultDiv = document.getElementById('favTestResult');
+            if (resultDiv) {
+                resultDiv.classList.add('hidden');
+                resultDiv.style.removeProperty('display'); // 清除可能存在的内联样式
+            }
+        }
+
+        // 切换测试模式
+        function switchFavoriteTestMode(mode) {
+            console.log('switchFavoriteTestMode(' + mode + ') 被调用');
+            if (mode === favoriteTestCurrentMode) {
+                console.log('已经是当前模式，返回');
+                return;
+            }
+
+            // ✅ 先检查结果页面是否当前正在显示（最直接的判断）
+            var resultDiv = document.getElementById('favTestResult');
+            var isResultPageVisible = resultDiv && !resultDiv.classList.contains('hidden');
+            console.log('结果页面是否可见: ' + isResultPageVisible);
+
+            // 检查测试是否已完成（超出题目范围）
+            var isTestCompleted = favoriteTestCurrentIndex >= favoriteTestWords.length;
+            console.log('favoriteTestCurrentIndex=' + favoriteTestCurrentIndex + ', favoriteTestWords.length=' + favoriteTestWords.length + ', isTestCompleted=' + isTestCompleted);
+
+            // 如果结果页面正在显示，或测试已完成，保持结果页面，只更新标题和导航
+            if (isResultPageVisible || isTestCompleted) {
+                console.log('✅ 测试已完成或结果页面正在显示，保持结果页面');
+                favoriteTestCurrentMode = mode;
+                updateFavoriteTestModeNav();
+
+                var modeNames = {
+                    'random': '随机抽查',
+                    'choice': '选择题测试',
+                    'spelling': '拼写题测试',
+                    'dictation': '听写题测试'
+                };
+                document.getElementById('favoriteTestTitle').textContent = '收藏夹 - ' + modeNames[mode];
+
+                showFavoriteTestResult();
+                return;
+            }
+
+            // 测试未完成，正常切换模式
+            console.log('⏳ 测试未完成，切换模式');
+
+            // 使用classList隐藏所有测试模式
+            document.getElementById('favChoiceTestMode').classList.add('hidden');
+            document.getElementById('favRandomTestMode').classList.add('hidden');
+            document.getElementById('favDictationTestMode').classList.add('hidden');
+            document.getElementById('favSpellingTestMode').classList.add('hidden');
+            hideFavoriteTestResult(); // 隐藏结果页面（同时清除内联样式）
+
+            favoriteTestCurrentMode = mode;
+            updateFavoriteTestModeNav();
+
+            // 更新标题
+            var modeNames = {
+                'random': '随机抽查',
+                'choice': '选择题测试',
+                'spelling': '拼写题测试',
+                'dictation': '听写题测试'
+            };
+            document.getElementById('favoriteTestTitle').textContent = '收藏夹 - ' + modeNames[mode];
+
+            // 显示对应的测试界面
+            console.log('显示测试模式: ' + mode);
+            const word = favoriteTestWords[favoriteTestCurrentIndex];
+            if (mode === 'random') {
+                document.getElementById('favRandomTestMode').classList.remove('hidden');
+                showFavoriteRandomQuestion(word);
+            } else if (mode === 'choice') {
+                document.getElementById('favChoiceTestMode').classList.remove('hidden');
+                showFavoriteChoiceQuestion(word);
+            } else if (mode === 'dictation') {
+                document.getElementById('favDictationTestMode').classList.remove('hidden');
+                showFavoriteDictationQuestion(word);
+            } else if (mode === 'spelling') {
+                document.getElementById('favSpellingTestMode').classList.remove('hidden');
+                showFavoriteSpellingQuestion(word);
+            }
+            console.log('switchFavoriteTestMode 完成');
+        }
+
+        // 显示测试题目
+        function showFavoriteTestQuestion() {
+            const word = favoriteTestWords[favoriteTestCurrentIndex];
+
+            // 更新进度
+            document.getElementById('favoriteTestProgress').textContent =
+                `本次测试：${favoriteTestCurrentIndex + 1}/${favoriteTestWords.length} 题`;
+
+            // 隐藏所有测试模式（使用classList，不要用style.display）
+            document.getElementById('favChoiceTestMode').classList.add('hidden');
+            document.getElementById('favRandomTestMode').classList.add('hidden');
+            document.getElementById('favDictationTestMode').classList.add('hidden');
+            document.getElementById('favSpellingTestMode').classList.add('hidden');
+            hideFavoriteTestResult(); // 隐藏结果页面（同时清除内联样式）
+
+            if (favoriteTestCurrentMode === 'choice') {
+                showFavoriteChoiceQuestion(word);
+            } else if (favoriteTestCurrentMode === 'random') {
+                showFavoriteRandomQuestion(word);
+            } else if (favoriteTestCurrentMode === 'dictation') {
+                showFavoriteDictationQuestion(word);
+            } else if (favoriteTestCurrentMode === 'spelling') {
+                showFavoriteSpellingQuestion(word);
+            }
+        }
+
+        // 显示选择题题目
+        function showFavoriteChoiceQuestion(word) {
+            console.log('🔍 showFavoriteChoiceQuestion 调用，favoriteTestCurrentIndex=' + favoriteTestCurrentIndex + ', favoriteTestWords.length=' + favoriteTestWords.length);
+
+            document.getElementById('favChoiceTestMode').classList.remove('hidden');
+            document.getElementById('favChoiceWord').textContent = word.word;
+            document.getElementById('favChoicePhonetic').textContent = word.phonetic;
+            document.getElementById('favChoicePartOfSpeech').textContent = word.partOfSpeech;
+
+            // 更新收藏按钮状态
+            updateFavoriteButtonInTest('favFavoriteBtn', word.word);
+
+            // 生成选项
+            const options = generateChoiceOptions(word);
+            const optionsContainer = document.getElementById('favChoiceOptions');
+            optionsContainer.innerHTML = '';
+
+            options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option;
+                button.onclick = () => selectFavoriteChoiceOption(index, word.definition, word);
+                optionsContainer.appendChild(button);
+            });
+
+            // 检查是否已答过
+            if (favoriteChoiceAnswers[favoriteTestCurrentIndex]) {
+                // 恢复答案
+                const answer = favoriteChoiceAnswers[favoriteTestCurrentIndex];
+                const buttons = optionsContainer.querySelectorAll('.option-btn');
+                buttons.forEach((btn, idx) => {
+                    btn.disabled = true;
+                    btn.style.cursor = 'not-allowed';
+                    if (idx === answer.userAnswer) {
+                        if (answer.isCorrect) {
+                            btn.classList.add('correct');
+                        } else {
+                            btn.classList.add('wrong');
+                        }
+                    }
+                });
+
+                // 如果答错了，显示正确答案的按钮
+                if (!answer.isCorrect) {
+                    buttons.forEach(btn => {
+                        if (btn.textContent === correctDefinition) {
+                            btn.classList.add('correct');
+                        }
+                    });
+                }
+
+                document.getElementById('favChoiceFeedback').style.visibility = 'visible';
+                document.getElementById('favChoiceFeedbackText').textContent = answer.isCorrect ? '✅ 正确！' : '❌ 错误';
+                document.getElementById('favChoiceFeedbackText').className = answer.isCorrect ? 'choice-feedback-correct' : 'choice-feedback-wrong';
+            } else {
+                document.getElementById('favChoiceFeedback').style.visibility = 'hidden';
+            }
+
+            // ✅ 更新"下一题"按钮文本（最后一题显示"✅ 完成测试"）
+            const choiceButtons = document.querySelectorAll('#favChoiceNavigation button');
+            choiceButtons.forEach((btn, index) => {
+                // 第二个按钮（index=1）是"下一题"按钮，直接更新它
+                if (index === 1) {
+                    console.log(`🔍 更新按钮：index=${index}, favoriteTestCurrentIndex=${favoriteTestCurrentIndex}, favoriteTestWords.length=${favoriteTestWords.length}, isLast=${favoriteTestCurrentIndex >= favoriteTestWords.length - 1}`);
+                    if (favoriteTestCurrentIndex >= favoriteTestWords.length - 1) {
+                        btn.textContent = '✅ 完成测试';
+                        btn.onclick = showFavoriteTestResult;
+                    } else {
+                        btn.textContent = '➡️ 下一个';
+                        btn.onclick = nextFavoriteChoiceQuestion;
+                    }
+                }
+            });
+        }
+
+        // 选择题选项点击
+        function selectFavoriteChoiceOption(selectedIndex, correctDefinition, word) {
+            const buttons = document.querySelectorAll('#favChoiceOptions .option-btn');
+            const isCorrect = buttons[selectedIndex].textContent === correctDefinition;
+
+            // 更新统计数据
+            if (isCorrect) {
+                favoriteTestResults.mastered++;
+            } else {
+                favoriteTestResults.notMastered++;
+            }
+            favoriteTestResults.correct++;
+
+            // 记录答案
+            favoriteChoiceAnswers[favoriteTestCurrentIndex] = {
+                userAnswer: selectedIndex,
+                isCorrect: isCorrect
+            };
+
+            // 显示反馈
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.style.cursor = 'not-allowed';
+                if (idx === selectedIndex) {
+                    if (isCorrect) {
+                        btn.classList.add('correct');
+                    } else {
+                        btn.classList.add('wrong');
+                    }
+                }
+            });
+
+            // 如果答错了，显示正确答案的按钮
+            if (!isCorrect) {
+                buttons.forEach(btn => {
+                    if (btn.textContent === correctDefinition) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            const feedback = document.getElementById('favChoiceFeedback');
+            feedback.style.visibility = 'visible';
+            document.getElementById('favChoiceFeedbackText').textContent = isCorrect ? '✅ 正确！' : '❌ 错误';
+            document.getElementById('favChoiceFeedbackText').className = isCorrect ? 'choice-feedback-correct' : 'choice-feedback-wrong';
+
+            // 显示正确答案
+            const correctAnswerElem = document.getElementById('favChoiceCorrectAnswer');
+            if (isCorrect) {
+                correctAnswerElem.textContent = '';
+            } else {
+                correctAnswerElem.textContent = '正确答案：' + correctDefinition;
+            }
+        }
+
+        // 播放选择题发音
+        function playFavoriteChoicePronunciation() {
+            const word = favoriteTestWords[favoriteTestCurrentIndex];
+            if (word.phonetic) {
+                const utterance = new SpeechSynthesisUtterance(word.word);
+                utterance.lang = 'en-US';
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // 下一题
+        function nextFavoriteChoiceQuestion() {
+            if (favoriteTestCurrentIndex < favoriteTestWords.length - 1) {
+                favoriteTestCurrentIndex++;
+                showFavoriteTestQuestion();
+            }
+        }
+
+        // 上一题
+        function prevFavoriteChoiceQuestion() {
+            if (favoriteTestCurrentIndex > 0) {
+                favoriteTestCurrentIndex--;
+                showFavoriteTestQuestion();
+            }
+        }
+
+        // 退出测试
+        function exitFavoriteTest() {
+            // 恢复界面
+            document.getElementById('backToHomeBtn').style.display = 'block';
+            document.querySelector('h1').style.display = 'block';
+            document.getElementById('clearFavoritesBtn').style.display = 'block';
+            document.querySelectorAll('.border-box')[0].style.display = 'block'; // 统计框
+            document.querySelectorAll('.border-box')[1].style.display = 'block'; // 筛选框
+            document.getElementById('favoritesList').style.display = 'block';
+            document.getElementById('favoriteTestInterface').style.display = 'none';
+        }
+
+        // 显示测试结果
+        function showFavoriteTestResult() {
+            console.log('showFavoriteTestResult 被调用');
+            console.log('favoriteTestResults:', favoriteTestResults);
+
+            // 隐藏所有测试模式（使用classList）
+            document.getElementById('favChoiceTestMode').classList.add('hidden');
+            document.getElementById('favRandomTestMode').classList.add('hidden');
+            document.getElementById('favDictationTestMode').classList.add('hidden');
+            document.getElementById('favSpellingTestMode').classList.add('hidden');
+
+            // 显示测试结果 - 移除hidden类
+            console.log('显示 favTestResult');
+            const resultDiv = document.getElementById('favTestResult');
+            resultDiv.classList.remove('hidden');
+            resultDiv.style.removeProperty('display'); // 移除可能存在的内联样式
+            console.log('favTestResult 已显示');
+
+            // 更新统计数据
+            document.getElementById('favResultMastered').textContent = favoriteTestResults.mastered;
+            document.getElementById('favResultNotMastered').textContent = favoriteTestResults.notMastered;
+
+            // 计算正确率
+            var accuracy = 0;
+            if (favoriteTestResults.total > 0) {
+                accuracy = Math.round((favoriteTestResults.mastered / favoriteTestResults.total) * 100);
+            }
+            document.getElementById('favResultAccuracy').textContent = accuracy + '%';
+
+            // 显示提示信息
+            var message = '';
+            if (favoriteTestResults.mastered === favoriteTestResults.total) {
+                message = '🎉 太棒了！全部掌握！';
+            } else if (accuracy >= 80) {
+                message = '👍 很好！继续加油！';
+            } else if (accuracy >= 60) {
+                message = '💪 还需要多练习哦！';
+            } else {
+                message = '📚 建议重新学习这些单词';
+            }
+            document.getElementById('favResultMessage').textContent = message;
+
+            console.log('showFavoriteTestResult 执行完成');
+        }
+
+        // 重新测试
+        function restartFavoriteTest() {
+            console.log('🔄 restartFavoriteTest 被调用');
+
+            // 重置测试状态
+            favoriteTestCurrentIndex = 0;
+            favoriteTestCurrentMode = 'choice'; // 设置为初始模式
+            favoriteChoiceAnswers = {}; // 清空选择题答案记录
+            favoriteDictationAnswers = {}; // 清空听写题答案记录
+            favoriteSpellingAnswers = {}; // 清空拼写题答案记录
+            favoriteTestResults = {
+                mastered: 0,
+                notMastered: 0,
+                correct: 0,
+                total: favoriteTestWords.length
+            };
+
+            // 隐藏测试结果
+            hideFavoriteTestResult(); // 隐藏结果页面（同时清除内联样式）
+
+            // 更新标题
+            document.getElementById('favoriteTestTitle').textContent = '收藏夹 - 选择题测试';
+
+            // 更新导航按钮状态
+            updateFavoriteTestModeNav();
+
+            // 更新进度显示
+            document.getElementById('favoriteTestProgress').textContent =
+                `本次测试：${favoriteTestCurrentIndex + 1}/${favoriteTestWords.length} 题`;
+
+            // 直接显示第一题（选择题）
+            if (favoriteTestWords.length > 0) {
+                const word = favoriteTestWords[favoriteTestCurrentIndex];
+                document.getElementById('favChoiceTestMode').classList.remove('hidden');
+                showFavoriteChoiceQuestion(word);
+            } else {
+                alert('收藏夹为空，无法测试');
+                exitFavoriteTest();
+            }
+        }
+
+        // 生成选择题选项（从app.js复制）
+        function generateChoiceOptions(word) {
+            const allWords = Object.values(vocabularies).flatMap(v => v.words);
+            const options = [word.definition];
+
+            while (options.length < 4) {
+                const randomWord = allWords[Math.floor(Math.random() * allWords.length)];
+                if (randomWord.definition !== word.definition && !options.includes(randomWord.definition)) {
+                    options.push(randomWord.definition);
+                }
+            }
+
+            // 打乱选项顺序
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+
+            return options;
+        }
+
+        // 随机抽查模式（简化版）
+        function showFavoriteRandomQuestion(word) {
+            console.log('showFavoriteRandomQuestion 被调用, word=', word);
+            if (!word || !word.word) {
+                console.error('word 对象无效:', word);
+                return;
+            }
+
+            document.getElementById('favRandomTestMode').classList.remove('hidden');
+            document.getElementById('favRandomWord').textContent = word.word;
+            document.getElementById('favRandomPhonetic').textContent = word.phonetic || '';
+            document.getElementById('favRandomPartOfSpeech').textContent = word.partOfSpeech || '';
+            document.getElementById('favRandomDefinition').textContent = word.definition || '';
+
+            // 隐藏答案区域 - 使用setProperty覆盖内联样式
+            var answerDiv = document.getElementById('favRandomAnswer');
+            if (answerDiv) {
+                answerDiv.style.setProperty('display', 'none', 'important');
+            }
+
+            // ✅ 显示按钮区域 - 按钮始终可见（和首页保持一致）
+            var actionsDiv = document.getElementById('favRandomActions');
+            if (actionsDiv) {
+                actionsDiv.style.setProperty('display', 'flex', 'important');
+            }
+
+            // 重置按钮样式
+            var masteredBtn = document.getElementById('masteredBtn');
+            var notMasteredBtn = document.getElementById('notMasteredBtn');
+            if (masteredBtn && notMasteredBtn) {
+                masteredBtn.style = '';
+                masteredBtn.classList.remove('random-btn-selected');
+                notMasteredBtn.style = '';
+                notMasteredBtn.classList.remove('random-btn-selected');
+            }
+
+            // 更新收藏按钮状态
+            updateFavoriteButtonInTest('favRandomFavoriteBtn', word.word);
+
+            // ✅ 更新"下一个"按钮文本（最后一题显示"✅ 完成测试"）
+            var nextBtn = document.getElementById('nextBtn');
+            if (nextBtn) {
+                if (favoriteTestCurrentIndex >= favoriteTestWords.length - 1) {
+                    // 最后一题：改为"✅ 完成测试"
+                    nextBtn.textContent = '✅ 完成测试';
+                    // 修改点击事件为显示测试结果
+                    nextBtn.onclick = showFavoriteTestResult;
+                } else {
+                    // 不是最后一题：显示"➡️ 下一个"
+                    nextBtn.textContent = '➡️ 下一个';
+                    nextBtn.onclick = nextFavoriteRandomWord;
+                }
+            }
+        }
+
+        function showFavoriteRandomAnswer() {
+            // 修复：用内联样式覆盖.hidden类
+            var answerDiv = document.getElementById('favRandomAnswer');
+            var actionsDiv = document.getElementById('favRandomActions');
+
+            if (answerDiv) {
+                answerDiv.style.setProperty('display', 'block', 'important');
+            }
+
+            if (actionsDiv) {
+                actionsDiv.style.setProperty('display', 'flex', 'important');
+            }
+        }
+
+        function markFavoriteRandomWord(mastered) {
+            var masteredBtn = document.getElementById('masteredBtn');
+            var notMasteredBtn = document.getElementById('notMasteredBtn');
+
+            // 更新统计数据
+            if (mastered) {
+                favoriteTestResults.mastered++;
+            } else {
+                favoriteTestResults.notMastered++;
+            }
+            favoriteTestResults.correct++;
+
+            // 切换按钮样式
+            if (masteredBtn && notMasteredBtn) {
+                masteredBtn.style = '';
+                masteredBtn.classList.remove('random-btn-selected');
+                notMasteredBtn.style = '';
+                notMasteredBtn.classList.remove('random-btn-selected');
+
+                if (mastered) {
+                    masteredBtn.classList.add('random-btn-selected');
+                } else {
+                    notMasteredBtn.classList.add('random-btn-selected');
+                }
+            }
+
+            // 不自动跳转，让用户手动点击"下一个"按钮
+        }
+
+        function nextFavoriteRandomWord() {
+            // 检查是否已经在最后一题
+            if (favoriteTestCurrentIndex >= favoriteTestWords.length - 1) {
+                // 已经是最后一题，显示测试结果
+                showFavoriteTestResult();
+                return;
+            }
+
+            // 不是最后一题，正常跳转
+            favoriteTestCurrentIndex++;
+            showFavoriteTestQuestion();
+        }
+
+        function prevFavoriteRandomWord() {
+            if (favoriteTestCurrentIndex > 0) {
+                favoriteTestCurrentIndex--;
+                showFavoriteTestQuestion();
+            }
+        }
+
+        function playFavoriteRandomPronunciation() {
+            const word = favoriteTestWords[favoriteTestCurrentIndex];
+            const utterance = new SpeechSynthesisUtterance(word.word);
+            utterance.lang = 'en-US';
+            speechSynthesis.speak(utterance);
+        }
+
+        // 听写模式（简化版）
+        function showFavoriteDictationQuestion(word) {
+            document.getElementById('favDictationTestMode').classList.remove('hidden');
+            document.getElementById('favDictationInput').value = '';
+            document.getElementById('favDictationInput').disabled = false;
+            document.getElementById('favDictationResult').style.visibility = 'hidden';
+
+            // 更新收藏按钮状态
+            updateFavoriteButtonInTest('favDictationFavoriteBtn', word.word);
+
+            // ✅ 更新"下一题"按钮文本（最后一题显示"✅ 完成测试"）
+            const dictationButtons = document.querySelectorAll('#favDictationNavigation button');
+            dictationButtons.forEach((btn, index) => {
+                // 第二个按钮（index=1）是"下一题"按钮，直接更新它
+                if (index === 1) {
+                    if (favoriteTestCurrentIndex >= favoriteTestWords.length - 1) {
+                        btn.textContent = '✅ 完成测试';
+                        btn.onclick = showFavoriteTestResult;
+                    } else {
+                        btn.textContent = '➡️ 下一个';
+                        btn.onclick = nextFavoriteDictationWord;
+                    }
+                }
+            });
+        }
+
+        function submitFavoriteDictation() {
+            const word = favoriteTestWords[favoriteTestCurrentIndex];
+            const userAnswer = document.getElementById('favDictationInput').value.trim().toLowerCase();
+            const isCorrect = userAnswer === word.word.toLowerCase();
+
+            // 更新统计数据
+            if (isCorrect) {
+                favoriteTestResults.mastered++;
+            } else {
+                favoriteTestResults.notMastered++;
+            }
+            favoriteTestResults.correct++;
+
+            document.getElementById('favDictationResult').style.visibility = 'visible';
+            document.getElementById('favDictationFeedback').textContent = isCorrect ? '✅ 正确！' : '❌ 错误';
+            document.getElementById('favDictationFeedback').style.color = isCorrect ? '#4CAF50' : '#999999';
+
+            if (!isCorrect) {
+                document.getElementById('favDictationCorrectAnswer').innerHTML = `
+                    <p style="font-size: 20px; font-weight: bold; margin: 12px 0 10px 0;">${word.word}</p>
+                    <p style="font-size: 13px; color: #666; margin: 10px 0;">${word.phonetic || ''}</p>
+                    <p style="font-size: 14px; color: #666; margin: 10px 0;">${word.definition || ''}</p>
+                `;
+            } else {
+                document.getElementById('favDictationCorrectAnswer').textContent = '';
+            }
+
+            document.getElementById('favDictationInput').disabled = true;
+        }
+
+        function nextFavoriteDictationWord() {
+            if (favoriteTestCurrentIndex < favoriteTestWords.length - 1) {
+                favoriteTestCurrentIndex++;
+                showFavoriteTestQuestion();
+            }
+        }
+
+        function prevFavoriteDictationWord() {
+            if (favoriteTestCurrentIndex > 0) {
+                favoriteTestCurrentIndex--;
+                showFavoriteTestQuestion();
+            }
+        }
+
+        function playFavoriteDictationPronunciation() {
+            const word = favoriteTestWords[favoriteTestCurrentIndex];
+            const utterance = new SpeechSynthesisUtterance(word.word);
+            utterance.lang = 'en-US';
+            speechSynthesis.speak(utterance);
+        }
+
+        function playFavoriteSpellingPronunciation() {
+            const word = favoriteTestWords[favoriteTestCurrentIndex];
+            const utterance = new SpeechSynthesisUtterance(word.word);
+            utterance.lang = 'en-US';
+            speechSynthesis.speak(utterance);
+        }
+
+        // 拼写模式（简化版）
+        function showFavoriteSpellingQuestion(word) {
+            document.getElementById('favSpellingTestMode').classList.remove('hidden');
+            document.getElementById('favSpellingDefinition').textContent = word.definition;
+            document.getElementById('favSpellingPartOfSpeech').textContent = word.partOfSpeech;
+            document.getElementById('favSpellingInput').value = '';
+            document.getElementById('favSpellingInput').disabled = false;
+            document.getElementById('favSpellingResult').style.visibility = 'hidden';
+
+            // 更新收藏按钮状态
+            updateFavoriteButtonInTest('favSpellingFavoriteBtn', word.word);
+
+            // ✅ 更新"下一题"按钮文本（最后一题显示"✅ 完成测试"）
+            const spellingButtons = document.querySelectorAll('#favSpellingNavigation button');
+            spellingButtons.forEach((btn, index) => {
+                // 第二个按钮（index=1）是"下一题"按钮，直接更新它
+                if (index === 1) {
+                    if (favoriteTestCurrentIndex >= favoriteTestWords.length - 1) {
+                        btn.textContent = '✅ 完成测试';
+                        btn.onclick = showFavoriteTestResult;
+                    } else {
+                        btn.textContent = '➡️ 下一个';
+                        btn.onclick = nextFavoriteSpellingWord;
+                    }
+                }
+            });
+        }
+
+        function submitFavoriteSpelling() {
+            const word = favoriteTestWords[favoriteTestCurrentIndex];
+            const userAnswer = document.getElementById('favSpellingInput').value.trim().toLowerCase();
+            const isCorrect = userAnswer === word.word.toLowerCase();
+
+            // 更新统计数据
+            if (isCorrect) {
+                favoriteTestResults.mastered++;
+            } else {
+                favoriteTestResults.notMastered++;
+            }
+            favoriteTestResults.correct++;
+
+            document.getElementById('favSpellingResult').style.visibility = 'visible';
+            document.getElementById('favSpellingFeedback').textContent = isCorrect ? '✅ 正确！' : '❌ 错误';
+            document.getElementById('favSpellingFeedback').style.color = isCorrect ? '#4CAF50' : '#999999';
+            document.getElementById('favSpellingCorrectAnswer').textContent = '正确答案: ' + word.word;
+
+            document.getElementById('favSpellingInput').disabled = true;
+        }
+
+        function nextFavoriteSpellingWord() {
+            if (favoriteTestCurrentIndex < favoriteTestWords.length - 1) {
+                favoriteTestCurrentIndex++;
+                showFavoriteTestQuestion();
+            }
+        }
+
+        function prevFavoriteSpellingWord() {
+            if (favoriteTestCurrentIndex > 0) {
+                favoriteTestCurrentIndex--;
+                showFavoriteTestQuestion();
+            }
+        }
+
+        // 显示确认对话框
+        function showConfirm(title, message, onConfirm) {
+            const modal = document.getElementById('confirmModal');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+
+            const confirmBtn = document.getElementById('modalConfirmBtn');
+            confirmBtn.onclick = () => {
+                onConfirm();
+                closeModal();
+            };
+
+            modal.style.display = 'flex';
+        }
+
+        // 关闭确认对话框
+        function closeModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+
+        // 显示自定义提示框
+        function showAlert(title, message) {
+            document.getElementById('alertTitle').textContent = title;
+            document.getElementById('alertMessage').textContent = message;
+            document.getElementById('alertModal').style.display = 'flex';
+        }
+
+        // 关闭自定义提示框
+        function closeAlertModal() {
+            document.getElementById('alertModal').style.display = 'none';
+        }
+
+        // ==================== 测试模式中的收藏功能 ====================
+        // 获取当前词库ID（从收藏列表中推断）
+        function getCurrentVocabId() {
+            // 从收藏测试中获取当前词的词库
+            if (favoriteTestWords.length > 0 && favoriteTestCurrentIndex < favoriteTestWords.length) {
+                const currentWord = favoriteTestWords[favoriteTestCurrentIndex];
+                // 在原始收藏列表中查找这个词
+                const allFavorites = [];
+                Object.keys(vocabularies).forEach(vocabId => {
+                    const favorites = Storage.getFavorites(vocabId);
+                    favorites.forEach(favWord => {
+                        if (favWord === currentWord.word) {
+                            allFavorites.push({ vocabId: vocabId, word: favWord });
+                        }
+                    });
+                });
+                if (allFavorites.length > 0) {
+                    return allFavorites[0].vocabId;
+                }
+            }
+            return 'cet4_essential_500'; // 默认词库
+        }
+
+        // 更新测试中收藏按钮的状态
+        function updateFavoriteButtonInTest(buttonId, word) {
+            const btn = document.getElementById(buttonId);
+            if (!btn) return;
+
+            const vocabId = getCurrentVocabId();
+            const isFavorited = Storage.isFavorited(vocabId, word);
+
+            if (isFavorited) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        }
+
+        // 选择题模式切换收藏
+        function toggleFavoriteFavorite() {
+            if (favoriteTestWords.length === 0 || favoriteTestCurrentIndex >= favoriteTestWords.length) return;
+            const word = favoriteTestWords[favoriteTestCurrentIndex].word;
+            const vocabId = getCurrentVocabId();
+
+            if (Storage.isFavorited(vocabId, word)) {
+                Storage.removeFavorite(vocabId, word);
+            } else {
+                Storage.addFavorite(vocabId, word);
+            }
+            updateFavoriteButtonInTest('favFavoriteBtn', word);
+        }
+
+        // 随机抽查模式切换收藏
+        function toggleFavoriteRandom() {
+            if (favoriteTestWords.length === 0 || favoriteTestCurrentIndex >= favoriteTestWords.length) return;
+            const word = favoriteTestWords[favoriteTestCurrentIndex].word;
+            const vocabId = getCurrentVocabId();
+
+            if (Storage.isFavorited(vocabId, word)) {
+                Storage.removeFavorite(vocabId, word);
+            } else {
+                Storage.addFavorite(vocabId, word);
+            }
+            updateFavoriteButtonInTest('favRandomFavoriteBtn', word);
+        }
+
+        // 听写模式切换收藏
+        function toggleFavoriteDictation() {
+            if (favoriteTestWords.length === 0 || favoriteTestCurrentIndex >= favoriteTestWords.length) return;
+            const word = favoriteTestWords[favoriteTestCurrentIndex].word;
+            const vocabId = getCurrentVocabId();
+
+            if (Storage.isFavorited(vocabId, word)) {
+                Storage.removeFavorite(vocabId, word);
+            } else {
+                Storage.addFavorite(vocabId, word);
+            }
+            updateFavoriteButtonInTest('favDictationFavoriteBtn', word);
+        }
+
+        // 拼写模式切换收藏
+        function toggleFavoriteSpelling() {
+            if (favoriteTestWords.length === 0 || favoriteTestCurrentIndex >= favoriteTestWords.length) return;
+            const word = favoriteTestWords[favoriteTestCurrentIndex].word;
+            const vocabId = getCurrentVocabId();
+
+            if (Storage.isFavorited(vocabId, word)) {
+                Storage.removeFavorite(vocabId, word);
+            } else {
+                Storage.addFavorite(vocabId, word);
+            }
+            updateFavoriteButtonInTest('favSpellingFavoriteBtn', word);
+        }
+    </script>
+
+    <!-- 帮助模态框 -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold font-xl">收藏夹使用说明</h2>
+                <button onclick="closeHelp()" class="btn-simple p-2">×</button>
+            </div>
+            <div class="text-secondary" style="line-height: 1.8;">
+                <p class="mb-4"><strong class="text-primary">1. 收藏单词</strong><br>在学习过程中点击⭐按钮收藏单词</p>
+                <p class="mb-4"><strong class="text-primary">2. 查看详情</strong><br>点击单词卡片查看详情</p>
+                <p class="mb-4"><strong class="text-primary">3. 筛选功能</strong><br>可以按词库筛选查看</p>
+                <p><strong class="text-primary">4. 测试功能</strong><br>支持测试收藏的单词</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

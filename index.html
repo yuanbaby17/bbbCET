@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豹豹宝四六级背单词助手</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <style>
+        /* ========================================
+           豆包APP同款纯白极简风格核心CSS
+           严格执行4色原则：纯白#FFFFFF + 纯黑#000000 + 浅灰#999999 + 高亮灰#F5F5F5
+           ======================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #000000;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* 豆包风格：通用边框盒子 */
+        .border-box {
+            border: 1px solid #999999;
+            border-radius: 8px;
+            background: #FFFFFF;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* 测试模式框框 - 和导航栏一样宽 */
+        #testPage .border-box.p-10 {
+            width: 100%;
+            max-width: 1152px;
+            box-sizing: border-box;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 测试模式导航按钮 - 激活状态高对比度 */
+        #navRandom.active,
+        #navDictation.active,
+        #navChoice.active {
+            background: #000000 !important;
+            color: #FFFFFF !important;
+            border: 2px solid #000000 !important;
+            font-weight: bold;
+        }
+
+        /* 夜间模式 - 测试模式导航按钮active状态 */
+        .dark-mode #navRandom.active,
+        .dark-mode #navDictation.active,
+        .dark-mode #navChoice.active,
+        .dark-mode #navSpelling.active {
+            background: #FFFFFF !important;
+            color: #000000 !important;
+            border: 2px solid #FFFFFF !important;
+        }
+
+        /* 夜间模式 - 测试模式导航栏背景 */
+        .dark-mode .test-nav-container {
+            background: #2A2A2A !important;
+        }
+
+        /* 夜间模式 - 测试模式导航按钮样式 */
+        .dark-mode .test-nav-container .btn-simple {
+            background: transparent !important;
+            border-color: #666666 !important;
+            color: #CCCCCC !important;
+        }
+
+        .dark-mode .test-nav-container .btn-simple:hover {
+            background: #333333 !important;
+        }
+
+        /* 夜间模式 - 测试模式导航按钮 */
+        .dark-mode .test-nav-btn {
+            background: #333333 !important;
+            color: #CCCCCC !important;
+            border: 1px solid #444444 !important;
+        }
+
+        /* 夜间模式 - 测试模式导航按钮激活状态（白色高亮，和btn-primary保持一致） */
+        .dark-mode .test-nav-btn.active {
+            background: #FFFFFF !important;
+            color: #000000 !important;
+            border: 1px solid #FFFFFF !important;
+            font-weight: bold;
+        }
+
+        /* 夜间模式 - 测试模式导航按钮悬停 */
+        .dark-mode .test-nav-btn:hover {
+            background: #3A3A3A !important;
+            border-color: #555555 !important;
+        }
+
+        .dark-mode .test-nav-btn.active:hover {
+            background: #F5F5F5 !important;
+            border-color: #F5F5F5 !important;
+        }
+
+        /* 豆包风格：极简按钮 */
+        .btn-simple {
+            background: #FFFFFF;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: #000000;
+            cursor: pointer;
+            font-size: 14px;
+            min-width: 80px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-simple:hover {
+            background: #F5F5F5;
+        }
+
+        .btn-simple:active {
+            background: #F5F5F5;
+        }
+
+        /* 核心操作按钮：突出显示 */
+        .btn-primary {
+            background: #000000;
+            border: 1px solid #000000;
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: #FFFFFF;
+            cursor: pointer;
+            font-size: 14px;
+            min-width: 80px;
+            text-align: center;
+            font-weight: bold;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-primary:hover {
+            background: #333333;
+            border-color: #333333;
+        }
+
+        .btn-primary:active {
+            background: #333333;
+            border-color: #333333;
+        }
+
+        /* 次要操作按钮：介于primary和simple之间 */
+        .btn-secondary {
+            background: #999999;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: #FFFFFF;
+            cursor: pointer;
+            font-size: 14px;
+            min-width: 80px;
+            text-align: center;
+            font-weight: 500;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-secondary:hover {
+            background: #777777;
+            border-color: #777777;
+        }
+
+        .btn-secondary:active {
+            background: #666666;
+            border-color: #666666;
+        }
+
+        /* 分隔线 */
+        .divider {
+            border-top: 1px solid #999999;
+            margin: 20px 0;
+        }
+
+        /* 文字颜色 */
+        .text-primary {
+            color: #000000;
+        }
+
+        .text-secondary {
+            color: #666666;
+        }
+
+        .font-bold {
+            font-weight: bold;
+        }
+
+        .text-sm {
+            font-size: 14px;
+        }
+
+        .text-xs {
+            font-size: 12px;
+        }
+
+        /* 夜间模式 */
+        .dark-mode {
+            background-color: #222222;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .border-box {
+            background: #333333;
+            border-color: #444444;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .btn-simple {
+            background: #333333;
+            border-color: #444444;
+            color: #FFFFFF;
+        }
+
+        /* 夜间模式 - 次要按钮 */
+        .dark-mode .btn-secondary {
+            background: #999999;
+            border-color: #999999;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .btn-secondary:hover {
+            background: #BBBBBB;
+            border-color: #BBBBBB;
+        }
+
+        .dark-mode .btn-secondary:active {
+            background: #AAAAAA;
+            border-color: #AAAAAA;
+        }
+
+        /* 学习路径测试模式按钮 - 日间模式默认状态 */
+        #modeChoice.btn-simple,
+        #modeRandom.btn-simple,
+        #modeDictation.btn-simple,
+        #modeSpelling.btn-simple {
+            background: #FFFFFF !important;
+            border-color: #999999 !important;
+            color: #000000 !important;
+        }
+
+        /* 学习路径测试模式按钮 - 日间模式激活状态（黑色背景） */
+        #modeChoice.btn-simple.active,
+        #modeRandom.btn-simple.active,
+        #modeDictation.btn-simple.active,
+        #modeSpelling.btn-simple.active,
+        .btn-simple.active {
+            background: #000000 !important;
+            color: #FFFFFF !important;
+            border-color: #000000 !important;
+        }
+
+        /* 学习路径测试模式按钮 - 夜间模式默认状态 */
+        .dark-mode #modeChoice.btn-simple,
+        .dark-mode #modeRandom.btn-simple,
+        .dark-mode #modeDictation.btn-simple,
+        .dark-mode #modeSpelling.btn-simple {
+            background: #333333 !important;
+            border-color: #444444 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* 学习路径测试模式按钮 - 夜间模式激活状态（白色背景） */
+        .dark-mode #modeChoice.btn-simple.active,
+        .dark-mode #modeRandom.btn-simple.active,
+        .dark-mode #modeDictation.btn-simple.active,
+        .dark-mode #modeSpelling.btn-simple.active,
+        .dark-mode .btn-simple.active {
+            background: #FFFFFF !important;
+            color: #000000 !important;
+            border-color: #FFFFFF !important;
+        }
+
+        .dark-mode .btn-simple:hover {
+            background: #444444;
+        }
+
+        .dark-mode .btn-primary {
+            background: #FFFFFF;
+            border-color: #FFFFFF;
+            color: #000000;
+        }
+
+        .dark-mode .btn-primary:hover {
+            background: #F5F5F5;
+            border-color: #F5F5F5;
+        }
+
+        /* 夜间模式 - 测试模式导航按钮激活状态（必须放在.btn-simple之后以覆盖其样式） */
+        .dark-mode .test-nav-btn.active {
+            background: #FFFFFF !important;
+            color: #000000 !important;
+            border: 1px solid #FFFFFF !important;
+            font-weight: bold !important;
+        }
+
+        .dark-mode .text-primary {
+            color: #FFFFFF;
+        }
+
+        .dark-mode .text-secondary {
+            color: #CCCCCC;
+        }
+
+        /* 词库名称标签夜间模式 */
+        .dark-mode .text-xs[style*="background: #f0f0f0"] {
+            background: #444444 !important;
+            color: #FFFFFF !important;
+        }
+
+        .dark-mode .divider {
+            border-color: #444444;
+        }
+
+        /* 夜间模式顶部导航栏 */
+        .dark-mode .top-navbar {
+            background: #222222;
+            border-bottom: 1px solid #444444;
+        }
+
+        .dark-mode .top-navbar .font-lg {
+            color: #FFFFFF;
+        }
+
+        .dark-mode .top-navbar .text-secondary {
+            color: #CCCCCC;
+        }
+
+        /* 夜间模式测试页面 */
+        .dark-mode #testPage {
+            background: #222222 !important;
+        }
+
+        /* 夜间模式学习路径页面 */
+        .dark-mode #learningPathPage {
+            background: #222222 !important;
+        }
+
+        /* 夜间模式学习路径 - 今日任务横幅 */
+        .dark-mode #todayTaskBanner .font-bold {
+            color: #FFFFFF !important;
+        }
+
+        .dark-mode #todayTaskBanner .text-sm {
+            color: #CCCCCC !important;
+        }
+
+        /* 夜间模式学习路径 - 标题和进度 */
+        .dark-mode #pathTitle {
+            color: #FFFFFF !important;
+        }
+
+        .dark-mode #pathProgress {
+            color: #CCCCCC !important;
+        }
+
+        /* 夜间模式Day卡片 */
+        .dark-mode #pathDaysGrid .border-box {
+            background: #333333 !important;
+            border-color: #444444 !important;
+        }
+
+        /* 夜间模式Day卡片文字 */
+        .dark-mode #pathDaysGrid .font-bold {
+            color: #FFFFFF !important;
+        }
+
+        .dark-mode #pathDaysGrid .text-secondary {
+            color: #CCCCCC !important;
+        }
+
+        .dark-mode #pathDaysGrid .font-lg {
+            color: #FFFFFF !important;
+        }
+
+        /* 夜间模式Day卡片核心信息 - 深色文字 */
+        .dark-mode #pathDaysGrid p[style*="color: #333"] {
+            color: #FFFFFF !important;
+        }
+
+        /* 夜间模式输入框 */
+        .dark-mode input, .dark-mode textarea, .dark-mode select {
+            background: #333333;
+            border: 1px solid #444444;
+            color: #FFFFFF;
+        }
+
+        .dark-mode input::placeholder, .dark-mode textarea::placeholder {
+            color: #999999;
+        }
+
+        .dark-mode input:focus, .dark-mode textarea:focus, .dark-mode select:focus {
+            outline: none;
+            border-color: #666666;
+        }
+
+        /* 夜间模式选项按钮 */
+        .dark-mode .option-btn {
+            background: #333333;
+            border: 1px solid #444444;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .option-btn:hover:not(:disabled) {
+            background: #444444;
+        }
+
+        .dark-mode .option-btn.correct {
+            background: #4CAF50;
+            border-color: #4CAF50;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .option-btn.wrong {
+            background: #F44336;
+            border-color: #F44336;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .option-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* 夜间模式测试页面答案区域 */
+        .dark-mode #randomAnswer {
+            background: #2A2A2A !important;
+            border: 1px solid #555555;
+        }
+
+        /* 听写题答案框 - 深色背景,方便阅读 */
+        .dark-mode #dictationResult {
+            background: #3A3A3A !important;
+            border: 1px solid #4A4A4A;
+        }
+
+        /* 拼写题答案框 - 日间和夜间模式都不要框框 */
+        #spellingResult {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        /* 选择题答案夜间模式 - 不要框框,只要文字 */
+        .dark-mode #choiceFeedback {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        /* 听写测试答案卡片 */
+        .dictation-answer-card {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .dark-mode .dictation-answer-card {
+            background: #333333 !important;
+            border: 1px solid #444444;
+        }
+
+        .dark-mode .dictation-answer-card p {
+            color: #FFFFFF !important;
+        }
+
+        /* 随机抽查按钮默认样式 - 极简黑白风 */
+        button[onclick="markRandomWord(true)"].btn-simple,
+        button[onclick="markRandomWord(false)"].btn-simple,
+        button[onclick="testMastered()"].btn-simple,
+        button[onclick="testNotMastered()"].btn-simple {
+            background: #F5F5F5;
+            border: 1px solid #999999;
+            color: #333333;
+            transition: background 0.2s ease;
+        }
+
+        /* 随机抽查按钮选中状态 - 日间模式（和btn-primary一样的黑色） */
+        button[onclick="markRandomWord(true)"].btn-simple.random-btn-selected,
+        button[onclick="markRandomWord(false)"].btn-simple.random-btn-selected,
+        button[onclick="testMastered()"].btn-simple.random-btn-selected,
+        button[onclick="testNotMastered()"].btn-simple.random-btn-selected {
+            background: #000000 !important;
+            border: 1px solid #000000 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* 夜间模式下的随机抽查按钮 - 默认状态 */
+        .dark-mode button[onclick="markRandomWord(true)"].btn-simple,
+        .dark-mode button[onclick="markRandomWord(false)"].btn-simple,
+        .dark-mode button[onclick="testMastered()"].btn-simple,
+        .dark-mode button[onclick="testNotMastered()"].btn-simple {
+            background: #333333;
+            border: 1px solid #555555;
+            color: #AAAAAA;
+        }
+
+        /* 夜间模式下的随机抽查按钮 - 选中状态（和btn-primary一样的白色） */
+        .dark-mode button[onclick="markRandomWord(true)"].btn-simple.random-btn-selected,
+        .dark-mode button[onclick="markRandomWord(false)"].btn-simple.random-btn-selected,
+        .dark-mode button[onclick="testMastered()"].btn-simple.random-btn-selected,
+        .dark-mode button[onclick="testNotMastered()"].btn-simple.random-btn-selected {
+            background: #FFFFFF !important;
+            border: 1px solid #FFFFFF !important;
+            color: #000000 !important;
+        }
+
+        /* 夜间模式下的进度条样式 */
+        .dark-mode .progress-bar-container > div[style*="background: #F5F5F5"] {
+            background: #3A3A3A !important;
+        }
+
+        .dark-mode .progress-learned {
+            background: #FFFFFF !important;
+        }
+
+        .dark-mode .progress-text,
+        .dark-mode .mastered-text {
+            color: #CCCCCC !important;
+        }
+
+        /* 夜间模式下的今日统计样式 */
+        .dark-mode #todayNewWords,
+        .dark-mode #todayReviewWords,
+        .dark-mode #todayAccuracy {
+            color: #FFFFFF !important;
+        }
+
+        .dark-mode div[style*="width: 1px; height: 40px; background: #E0E0E0"] {
+            background: #444444 !important;
+        }
+
+        /* 测试模式导航栏样式 */
+        .test-nav-btn {
+            transition: all 0.3s ease;
+        }
+
+        .test-nav-btn.active {
+            background: #333333 !important;
+            color: #FFFFFF !important;
+            border: 2px solid #000000;
+        }
+
+        /* 选择题反馈文本样式 */
+        .choice-feedback-correct {
+            color: #4CAF50;
+        }
+
+        .choice-feedback-wrong {
+            color: #999999;
+        }
+
+        /* ==================== 统一的星星收藏按钮样式 ==================== */
+        .star-favorite-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: all 0.2s ease;
+        }
+
+        /* SVG 图标容器 */
+        .star-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+        }
+
+        /* SVG 路径样式 - 固定金色边框 */
+        .star-icon path {
+            transition: all 0.2s ease;
+            stroke-width: 1.5;
+            stroke: #FFD700;
+        }
+
+        /* 未收藏状态 - 金色边框 + 透明填充 */
+        .star-favorite-btn:not(.active) .star-icon path {
+            fill: none;
+            stroke: #FFD700;
+            stroke-width: 1.5;
+        }
+
+        /* 已收藏状态 - 金色填充 + 金色边框（填满边框） */
+        .star-favorite-btn.active .star-icon path {
+            fill: #FFD700;
+            stroke: #FFD700;
+            stroke-width: 1.5;
+        }
+
+        /* 夜间模式 - 未收藏状态 */
+        .dark-mode .star-favorite-btn:not(.active) .star-icon path {
+            stroke: #FFD700;
+        }
+
+        /* 夜间模式 - 已收藏状态 */
+        .dark-mode .star-favorite-btn.active .star-icon path {
+            fill: #FFD700;
+            stroke: #FFD700;
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #FFFFFF;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 24px;
+            width: 500px;
+            max-width: calc(100% - 48px);
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* 手机端适配 */
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 100%;
+                max-width: calc(100% - 32px);
+                padding: 20px;
+                margin: 16px;
+            }
+        }
+
+        .dark-mode .modal-content {
+            background: #222222;
+        }
+
+        /* 卡片悬停 */
+        .card-hover {
+            transition: border-color 0.2s;
+        }
+
+        .card-hover:hover {
+            border-color: #000000;
+        }
+
+        .dark-mode .card-hover:hover {
+            border-color: #FFFFFF;
+        }
+
+        /* 输入框 */
+        .input-simple {
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 14px;
+            background: #F5F5F5;
+            color: #000000;
+        }
+
+        .input-simple:focus {
+            background: #EEEEEE;
+        }
+
+        .dark-mode .input-simple {
+            background: #2A2A2A;
+            border-color: #666666;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .input-simple:focus {
+            background: #333333;
+        }
+
+        /* 词性选择按钮 */
+        #partOfSpeechButtons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        #partOfSpeechButtons .part-of-speech-btn {
+            flex: 0 0 auto;
+            min-width: 60px;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        /* 选项按钮 */
+        .option-btn {
+            width: 100%;
+            padding: 16px;
+            margin: 8px 0;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            background: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+            text-align: left;
+            color: #000000;
+        }
+
+        .option-btn:hover {
+            background: #F5F5F5;
+        }
+
+        .option-btn.correct {
+            background: #F5F5F5;
+            border-color: #000000;
+        }
+
+        .option-btn.wrong {
+            background: #FFF5F5;
+            border-color: #CCCCCC;
+            color: #999999;
+            text-decoration: line-through;
+        }
+
+        .dark-mode .option-btn {
+            background: #222222;
+            border-color: #666666;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .option-btn:hover {
+            background: #333333;
+        }
+
+        /* 打卡图样式 - 纯白极简 */
+        .checkin-card {
+            width: 400px;
+            height: 400px;
+            background: #FFFFFF;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 32px;
+            color: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .checkin-card {
+                width: 320px;
+                height: 320px;
+                padding: 24px;
+            }
+        }
+
+        /* 网格布局 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* 间距工具类 */
+        .mb-0 { margin-bottom: 0; }
+        .mb-1 { margin-bottom: 4px; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-3 { margin-bottom: 12px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-6 { margin-bottom: 24px; }
+        .mb-8 { margin-bottom: 32px; }
+        .mt-2 { margin-top: 8px; }
+        .mt-4 { margin-top: 16px; }
+        .mt-6 { margin-top: 24px; }
+        .gap-2 { gap: 8px; }
+        .gap-4 { gap: 16px; }
+        .p-4 { padding: 16px; }
+        .p-6 { padding: 24px; }
+        .p-8 { padding: 32px; }
+        .p-10 { padding: 40px; }
+        .p-6 { padding: 24px; }
+        .text-center { text-align: center; }
+        .flex { display: flex; }
+        .flex-1 { flex: 1; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .font-lg { font-size: 18px; }
+        .font-xl { font-size: 20px; }
+        .w-full { width: 100%; }
+        .hidden { display: none; }
+
+        /* 顶部导航栏 */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-bottom: 1px solid #999;
+            z-index: 1000;
+        }
+
+        /* ========================================
+             移动端响应式设计
+             ======================================== */
+        @media (max-width: 768px) {
+            /* 减小主内容区内边距 */
+            #mainContent {
+                padding: 16px !important;
+                padding-top: 70px !important;
+            }
+
+            /* 词库卡片优化 */
+            .border-box {
+                padding: 12px !important;
+            }
+
+            .card-hover {
+                padding: 12px !important;
+            }
+
+            .font-xl {
+                font-size: 20px !important;
+            }
+
+            /* 进度条文字优化 */
+            .progress-bar-info {
+                font-size: 12px !important;
+            }
+
+            /* 今日统计优化 - 移动端保持水平排列 */
+            #mainContent > .border-box:first-of-type {
+                padding: 12px !important;
+            }
+
+            #mainContent > .border-box:first-of-type > div {
+                gap: 8px !important;
+            }
+
+            #mainContent > .border-box:first-of-type div[style*="text-align: center"] {
+                min-width: 80px !important;
+                flex: 1 !important;
+            }
+
+            #mainContent > .border-box:first-of-type .font-bold {
+                font-size: 20px !important;
+            }
+
+            #mainContent > .border-box:first-of-type div[style*="width: 1px"] {
+                height: 30px !important;
+            }
+
+            /* 按钮优化 */
+            .btn-simple,
+            .btn-primary {
+                padding: 8px 12px !important;
+                font-size: 14px !important;
+                min-width: 60px !important;
+            }
+
+            /* 导航栏优化 - 减小红红书标签左边距 */
+            #topNavbar span.text-xs[style*="margin-left"] {
+                margin-left: 1px !important;
+            }
+
+            /* 网格布局 - 手机上单列 */
+            .grid-2 {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* 随机抽查区域优化 */
+            #randomWordDisplay {
+                font-size: 28px !important;
+            }
+
+            /* 学习页面字体优化 */
+            #choiceWord {
+                font-size: 28px !important;
+            }
+
+            #choicePartOfSpeech,
+            #choicePhonetic {
+                font-size: 16px !important;
+            }
+
+            #choiceFeedbackText {
+                font-size: 20px !important;
+            }
+
+            /* 随机抽查字体优化 */
+            #randomWord {
+                font-size: 32px !important;
+            }
+
+            /* 听写测试字体优化 */
+            #dictationInput {
+                font-size: 20px !important;
+            }
+
+            #dictationFeedback {
+                font-size: 16px !important;
+            }
+
+            #dictationCorrectAnswer {
+                font-size: 14px !important;
+            }
+
+            /* 拼写题字体优化 */
+            #spellingPartOfSpeech {
+                font-size: 16px !important;
+            }
+
+            #spellingDefinition {
+                font-size: 24px !important;
+            }
+
+            #spellingInput {
+                font-size: 20px !important;
+            }
+
+            #spellingFeedback {
+                font-size: 18px !important;
+            }
+
+            #spellingCorrectAnswer {
+                font-size: 14px !important;
+            }
+
+            /* 测试模式按钮优化 */
+            #testModeModal .modal-content {
+                padding: 16px !important;
+                max-width: 95% !important;
+            }
+
+            #testModeModal button {
+                padding: 12px !important;
+                font-size: 14px !important;
+            }
+
+            /* 错题本优化 */
+            .mistake-vocab-section {
+                padding: 8px !important;
+            }
+
+            .mistake-word-item {
+                padding: 8px !important;
+                font-size: 14px !important;
+            }
+
+            /* 词表模态框优化 */
+            #vocabularyModal .modal-content {
+                padding: 12px !important;
+                max-width: 95% !important;
+            }
+
+            /* 学习统计图表优化 */
+            .stats-card {
+                padding: 12px !important;
+            }
+        }
+
+        /* 手机端优化 - 学习路径测试模式按钮 */
+        @media (max-width: 768px) {
+            /* 手机端：整个区域改为垂直布局 */
+            .mb-6.p-4.border-box .flex.justify-between.items-center {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 10px !important;
+            }
+
+            /* 手机端按钮容器 - 横向排列 */
+            #learningPathTestModes {
+                gap: 8px !important;
+                width: 100% !important;
+                justify-content: space-between !important;
+            }
+
+            /* 手机端按钮样式 - 稍微缩小 */
+            #learningPathTestModes button {
+                font-size: 13px !important;
+                padding: 8px 10px !important;
+                min-height: 40px !important;
+                flex: 1 !important;
+                white-space: nowrap !important;
+            }
+
+            /* 手机端显示两个字，隐藏四个字 */
+            #learningPathTestModes .desktop-text {
+                display: none !important;
+            }
+
+            #learningPathTestModes .mobile-text {
+                display: inline !important;
+            }
+
+            /* 测试页面导航按钮 - 手机端显示两个字 */
+            .test-nav-btn .desktop-text {
+                display: none !important;
+            }
+
+            .test-nav-btn .mobile-text {
+                display: inline !important;
+            }
+
+            /* 测试页面导航按钮样式优化 */
+            .test-nav-btn {
+                font-size: 13px !important;
+                padding: 8px 10px !important;
+                white-space: nowrap !important;
+            }
+        }
+
+        /* 平板优化 */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            #mainContent {
+                padding: 16px !important;
+            }
+
+            .border-box {
+                padding: 12px !important;
+                margin-bottom: 12px !important;
+            }
+
+            .border-box h3 {
+                margin-bottom: 8px !important;
+            }
+
+            /* 辅助功能区特别优化 */
+            .border-box p {
+                margin-bottom: 4px !important;
+            }
+        }
+
+        /* 横屏手机优化 */
+        @media (max-width: 768px) and (orientation: landscape) {
+            #mainContent {
+                padding-top: 60px !important;
+            }
+
+            .top-navbar {
+                padding: 8px 24px !important;
+            }
+        }
+
+        /* 响应式布局 */
+        @media (max-width: 768px) {
+            /* 移动端隐藏元素 */
+            .hidden {
+                display: none !important;
+            }
+
+            /* 移动端显示元素 */
+            .md\:hidden {
+                display: none !important;
+            }
+
+            .md\:block {
+                display: block !important;
+            }
+
+            .md\:flex {
+                display: flex !important;
+            }
+
+            /* 打卡图预览 - 手机端稍微缩小（避免压缩） */
+            #checkinCanvas {
+                width: 360px !important;
+                height: 360px !important;
+            }
+
+            /* 打卡图按钮 - 手机端优化尺寸（使用更强的选择器） */
+            #checkinModal .flex.gap-4 button {
+                padding: 10px 12px !important;
+                font-size: 14px !important;
+            }
+        }
+
+        @media (min-width: 769px) {
+            /* 桌面端隐藏移动端元素 */
+            .md\:hidden {
+                display: flex !important;
+            }
+        }
+
+        /* 分段控制器样式 */
+        .segmented-btn {
+            transition: all 0.2s ease;
+        }
+
+        .segmented-btn.active {
+            background: #000000 !important;
+            color: #FFFFFF !important;
+            font-weight: 500;
+        }
+
+        .segmented-btn:hover:not(.active) {
+            background: #F5F5F5;
+        }
+
+        /* 分段按钮之间的分隔线 */
+        #testModeSegmented .segmented-btn:not(:last-child) {
+            border-right: 1px solid #999999;
+        }
+
+        /* 手机端优化 - 紧凑单行，显示完整文字 */
+        @media (max-width: 767px) {
+            /* 按钮区域固定在答案下方 */
+            #randomTestMode .border-box {
+                padding-bottom: 16px !important;
+            }
+
+            /* 按钮区域固定位置 */
+            #randomTestMode .border-box > div[style*="margin-top: auto"] {
+                margin-top: 0 !important;
+                position: absolute !important;
+                bottom: 60px !important;
+                left: 0 !important;
+                right: 0 !important;
+            }
+
+            /* 答案区域的父容器固定高度 */
+            #randomTestMode .border-box > div[style*="display: flex"][style*="justify-content: center"] {
+                min-height: 120px !important;
+            }
+
+            /* 随机抽查按钮样式 - 单行紧凑布局 */
+            #randomActions {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                gap: 4px !important;
+                padding: 0 8px !important;
+                justify-content: space-between !important;
+            }
+
+            #randomActions button {
+                font-size: 14px !important;
+                padding: 10px 6px !important;
+                flex: 1 !important;
+                line-height: 1.2 !important;
+                height: auto !important;
+                box-sizing: border-box !important;
+                border-radius: 8px !important;
+                white-space: nowrap !important;
+            }
+        }
+
+        /* 保持标题字体大小，不缩小 */
+        @media (max-width: 767px) {
+            .border-box .font-xl {
+                font-size: 20px !important;
+            }
+
+            /* 缩小按钮间距 */
+            .border-box .flex.gap-2 {
+                gap: 4px !important;
+            }
+        }
+
+        /* 平板设备 - 调整选择题布局，整体上移，按钮离底部有距离 */
+        @media (min-width: 600px) and (max-width: 1200px) {
+            #choiceTestMode .border-box.p-10,
+            #favChoiceTestMode .border-box.p-10,
+            #mistakeChoiceTestMode .border-box.p-10 {
+                padding-top: 20px !important;
+                padding-bottom: 20px !important;
+            }
+
+            #choiceTestMode .border-box.p-10 > div[style*="flex: 1"],
+            #favChoiceTestMode .border-box.p-10 > div[style*="flex: 1"],
+            #mistakeChoiceTestMode .border-box.p-10 > div[style*="flex: 1"] {
+                justify-content: center !important;
+                flex: 0.8 !important;
+            }
+
+            #choiceNavigation,
+            #favChoiceNavigation,
+            #mistakeChoiceNavigation {
+                margin-bottom: 50px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         顶部导航栏 - 豆包风格极简设计
+         左上角品牌标识 + 右侧功能按钮
+         ======================================== -->
+    <div id="topNavbar" class="top-navbar">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px;">
+            <div class="flex justify-between items-center">
+                <!-- 左上角品牌标识 - 核心诉求 -->
+                <div class="flex items-center gap-2">
+                    <span style="font-size: 24px; color: #999999;">📖</span>
+                    <span class="font-bold font-lg">四六级助手</span>
+                    <span class="text-xs text-secondary" style="margin-left: 4px;">小红书·豹豹宝</span>
+                </div>
+                <!-- 右侧功能按钮 -->
+                <div class="flex gap-2">
+                    <button id="darkModeIcon" onclick="toggleDarkMode()" class="btn-simple">🌙</button>
+                    <button onclick="showHelp()" class="btn-simple">❓</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div id="mainContent" style="max-width: 1200px; margin: 0 auto; padding: 24px; padding-top: 80px;">
+
+        <!-- 词库卡片区 - 核心功能区域 -->
+        <div class="grid-2 mb-6">
+            <!-- 四级词库卡片 -->
+            <div class="border-box p-6 card-hover">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="font-bold font-xl">四级词库</h2>
+                    <span style="font-size: 28px; color: #999999;">📘</span>
+                </div>
+                <p class="text-secondary text-sm mb-4">大学英语四级核心词汇</p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div class="border-box p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-sm">四级必备500词</span>
+                            <div class="flex gap-2">
+                                <button onclick="showVocabularyDetails('cet4_essential_500')" class="btn-simple text-sm">词表</button>
+                                <button onclick="showTestMode('cet4_essential_500')" class="btn-primary text-sm">开始学习</button>
+                            </div>
+                        </div>
+                        <!-- 学习进度条 -->
+                        <div class="progress-bar-container" data-vocab="cet4_essential_500">
+                            <div class="progress-bar-info" style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                                <span class="progress-text">已学习：0/500 (0%)</span>
+                                <span class="mastered-text" style="display: none;">掌握：0/500 (0%)</span>
+                            </div>
+                            <div style="background: #F5F5F5; height: 6px; border-radius: 3px; overflow: hidden; position: relative;">
+                                <div class="progress-learned" style="background: #333333; height: 100%; width: 0%; transition: width 0.3s ease; position: absolute; left: 0;"></div>
+                                <div class="progress-mastered" style="background: #2196F3; height: 100%; width: 0%; transition: width 0.3s ease; display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-box p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-sm">四级核心1500词</span>
+                            <div class="flex gap-2">
+                                <button onclick="showVocabularyDetails('cet4_core_1500')" class="btn-simple text-sm">词表</button>
+                                <button onclick="showTestMode('cet4_core_1500')" class="btn-primary text-sm">开始学习</button>
+                            </div>
+                        </div>
+                        <!-- 学习进度条 -->
+                        <div class="progress-bar-container" data-vocab="cet4_core_1500">
+                            <div class="progress-bar-info" style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                                <span class="progress-text">已学习：0/1500 (0%)</span>
+                                <span class="mastered-text" style="display: none;">掌握：0/1500 (0%)</span>
+                            </div>
+                            <div style="background: #F5F5F5; height: 6px; border-radius: 3px; overflow: hidden; position: relative;">
+                                <div class="progress-learned" style="background: #333333; height: 100%; width: 0%; transition: width 0.3s ease; position: absolute; left: 0;"></div>
+                                <div class="progress-mastered" style="background: #2196F3; height: 100%; width: 0%; transition: width 0.3s ease; display: none;"></div>
+                            </div>
+                        </div>
+                        <!-- 收藏夹 & 错题本 -->
+                        <div style="display: flex; gap: 16px; font-size: 11px; color: #666; margin-top: 8px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 六级词库卡片 -->
+            <div class="border-box p-6 card-hover">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="font-bold font-xl">六级词库</h2>
+                    <span style="font-size: 28px; color: #999999;">📗</span>
+                </div>
+                <p class="text-secondary text-sm mb-4">大学英语六级核心词汇</p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div class="border-box p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-sm">六级必备500词</span>
+                            <div class="flex gap-2">
+                                <button onclick="showVocabularyDetails('cet6_essential_500')" class="btn-simple text-sm">词表</button>
+                                <button onclick="showTestMode('cet6_essential_500')" class="btn-primary text-sm">开始学习</button>
+                            </div>
+                        </div>
+                        <!-- 学习进度条 -->
+                        <div class="progress-bar-container" data-vocab="cet6_essential_500">
+                            <div class="progress-bar-info" style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                                <span class="progress-text">已学习：0/500 (0%)</span>
+                                <span class="mastered-text" style="display: none;">掌握：0/500 (0%)</span>
+                            </div>
+                            <div style="background: #F5F5F5; height: 6px; border-radius: 3px; overflow: hidden; position: relative;">
+                                <div class="progress-learned" style="background: #333333; height: 100%; width: 0%; transition: width 0.3s ease; position: absolute; left: 0;"></div>
+                                <div class="progress-mastered" style="background: #2196F3; height: 100%; width: 0%; transition: width 0.3s ease; display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-box p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-sm">六级核心1500词</span>
+                            <div class="flex gap-2">
+                                <button onclick="showVocabularyDetails('cet6_core_1500')" class="btn-simple text-sm">词表</button>
+                                <button onclick="showTestMode('cet6_core_1500')" class="btn-primary text-sm">开始学习</button>
+                            </div>
+                        </div>
+                        <!-- 学习进度条 -->
+                        <div class="progress-bar-container" data-vocab="cet6_core_1500">
+                            <div class="progress-bar-info" style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                                <span class="progress-text">已学习：0/1500 (0%)</span>
+                                <span class="mastered-text" style="display: none;">掌握：0/1500 (0%)</span>
+                            </div>
+                            <div style="background: #F5F5F5; height: 6px; border-radius: 3px; overflow: hidden; position: relative;">
+                                <div class="progress-learned" style="background: #333333; height: 100%; width: 0%; transition: width 0.3s ease; position: absolute; left: 0;"></div>
+                                <div class="progress-mastered" style="background: #2196F3; height: 100%; width: 0%; transition: width 0.3s ease; display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分隔线 -->
+        <div class="divider" style="margin: 32px 0;"></div>
+
+        <!-- 错题本和收藏夹 -->
+        <div class="grid-2 mb-6">
+            <!-- 错题本 -->
+            <div class="border-box p-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold font-lg">错题本</h3>
+                    <button onclick="window.location.href='mistakes.html'" class="btn-simple">
+                        查看错题 →
+                    </button>
+                </div>
+            </div>
+
+            <!-- 收藏夹 -->
+            <div class="border-box p-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold font-lg">收藏夹</h3>
+                    <button onclick="goToFavorites()" class="btn-simple">
+                        查看收藏 →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 辅助功能区 -->
+        <div class="border-box p-6 mb-6">
+            <h3 class="font-bold font-lg mb-4">辅助功能</h3>
+            <div class="grid-2">
+                <button onclick="showStatistics()" class="btn-simple">学习统计</button>
+                <button onclick="openCheckInModal()" class="btn-simple">生成打卡图</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         模态框区域
+         ======================================== -->
+
+    <!-- 测试模式选择模态框 -->
+    <div id="testModeModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <h2 class="font-bold font-xl mb-6 text-center">选择测试模式</h2>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button onclick="startTest('random')" class="btn-simple" style="padding: 16px; text-align: left;">
+                    <div>
+                        <div style="font-size: 16px;">🎲 随机抽查</div>
+                        <div style="font-size: 12px; color: #999999; margin-top: 4px;">学新单词 + 自动复习</div>
+                    </div>
+                </button>
+                <button onclick="startTest('dictation')" class="btn-simple" style="padding: 16px; text-align: left;">
+                    <div>
+                        <div style="font-size: 16px;">🎧 听写测试</div>
+                        <div style="font-size: 12px; color: #999999; margin-top: 4px;">检测已学词（练拼写）</div>
+                    </div>
+                </button>
+                <button onclick="startTest('spelling')" class="btn-simple" style="padding: 16px; text-align: left;">
+                    <div>
+                        <div style="font-size: 16px;">✍️ 拼写题测试</div>
+                        <div style="font-size: 12px; color: #999999; margin-top: 4px;">检测已学词（练拼写）</div>
+                    </div>
+                </button>
+                <button onclick="startTest('choice')" class="btn-simple" style="padding: 16px; text-align: left;">
+                    <div>
+                        <div style="font-size: 16px;">✅ 选择题测试</div>
+                        <div style="font-size: 12px; color: #999999; margin-top: 4px;">检测已学词（练辨析）</div>
+                    </div>
+                </button>
+            </div>
+            <button onclick="closeTestModeModal()" class="btn-simple mt-4">取消</button>
+        </div>
+    </div>
+
+    <!-- 帮助模态框 -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold font-xl">新手指南</h2>
+                <button onclick="closeHelp()" class="btn-simple p-2">×</button>
+            </div>
+            <div class="text-secondary" style="line-height: 1.8;">
+                <p class="mb-4"><strong class="text-primary">1. 开始学习</strong><br>在首页选择词库，点击"开始学习"按钮<br><span style="font-size: 13px; color: #999999;">💡 选词建议：500词速成精选，1500词全面覆盖</span></p>
+                <p class="mb-4"><strong class="text-primary">2. 使用建议（重要）</strong><br>所有学习进度、收藏、错题都保存在您的浏览器中<br><span style="font-size: 13px; color: #999999;">💡 建议：固定在一个设备上使用（手机/平板/电脑均可），避免切换设备</span></p>
+                <p class="mb-4"><strong class="text-primary">3. 艾宾浩斯智能复习</strong><br>在"💡 今日学习建议"中自动推荐需要复习的Day<br><span style="font-size: 13px; color: #999999;">💡 提示：复习按键变灰=今天需要复习，根据艾宾浩斯遗忘曲线，系统在1/2/4/7/15天智能提醒</span></p>
+                <p class="mb-4"><strong class="text-primary">4. 选择测试模式</strong><br>选择测试模式（随机抽查/听写/选择题/拼写题）<br><span style="font-size: 13px; color: #999999;">💡 提示：各模式考察重点不同，建议一次测试使用同一模式，保持学习连贯性</span></p>
+                <p class="mb-4"><strong class="text-primary">5. 错题本</strong><br>做错的题目自动记录，标记已掌握后移除</p>
+                <p class="mb-4"><strong class="text-primary">6. 收藏夹</strong><br>点击⭐收藏重要单词，支持筛选和测试</p>
+                <p class="mb-4"><strong class="text-primary">7. 学习统计</strong><br>查看学习进度和正确率</p>
+                <p><strong class="text-primary">8. 生成打卡图</strong><br>学习完成后生成打卡图，分享学习成果</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 词库详情模态框 -->
+    <div id="vocabularyDetailsModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="vocabularyDetailsTitle" class="font-bold font-xl"></h2>
+                <button onclick="closeVocabularyDetails()" class="btn-simple p-2">×</button>
+            </div>
+            <div class="flex gap-2 mb-4">
+                <input type="text" id="vocabularySearch" placeholder="输入英文或中文搜索..." class="input-simple" style="flex: 1;" oninput="filterVocabularyList()">
+                <button onclick="triggerSearch()" class="btn-primary">搜索</button>
+            </div>
+            <button onclick="showAddWordModal()" class="btn-simple w-full mb-4">+ 添加词汇/词组</button>
+            <div class="flex gap-2 mb-4">
+                <button onclick="sortVocabulary('original')" class="btn-simple text-sm">原始顺序</button>
+                <button onclick="sortVocabulary('alphabetical')" class="btn-simple text-sm">A-Z排序</button>
+                <button onclick="sortVocabulary('reverse')" class="btn-simple text-sm">Z-A排序</button>
+            </div>
+            <div id="vocabularyList" style="max-height: 400px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- 添加词汇弹窗 -->
+    <div id="addWordModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold font-xl">添加词汇/词组</h2>
+                <button onclick="closeAddWordModal()" class="btn-simple p-2">×</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div>
+                    <label class="block font-bold mb-2 text-sm">英文 *</label>
+                    <input type="text" id="newWordEnglish" placeholder="例如：amazing 或 look forward to" class="input-simple">
+                </div>
+                <div>
+                    <label class="block font-bold mb-2 text-sm">音标</label>
+                    <input type="text" id="newWordPhonetic" placeholder="例如：/əˈmeɪzɪŋ/" class="input-simple">
+                    <div class="text-xs text-secondary mt-1">💡 提示：音标为空则无法播放发音，也不参与听写测试</div>
+                </div>
+                <div>
+                    <label class="block font-bold mb-2 text-sm">词性</label>
+                    <div class="flex flex-wrap gap-2" id="partOfSpeechButtons">
+                        <button type="button" onclick="selectPartOfSpeech('词组')" class="btn-simple text-sm part-of-speech-btn" data-value="词组">词组</button>
+                        <button type="button" onclick="selectPartOfSpeech('n.')" class="btn-simple text-sm part-of-speech-btn" data-value="n.">n.</button>
+                        <button type="button" onclick="selectPartOfSpeech('v.')" class="btn-simple text-sm part-of-speech-btn" data-value="v.">v.</button>
+                        <button type="button" onclick="selectPartOfSpeech('adj.')" class="btn-simple text-sm part-of-speech-btn" data-value="adj.">adj.</button>
+                        <button type="button" onclick="selectPartOfSpeech('adv.')" class="btn-simple text-sm part-of-speech-btn" data-value="adv.">adv.</button>
+                        <button type="button" onclick="selectPartOfSpeech('prep.')" class="btn-simple text-sm part-of-speech-btn" data-value="prep.">prep.</button>
+                        <button type="button" onclick="selectPartOfSpeech('conj.')" class="btn-simple text-sm part-of-speech-btn" data-value="conj.">conj.</button>
+                        <button type="button" onclick="selectPartOfSpeech('pron.')" class="btn-simple text-sm part-of-speech-btn" data-value="pron.">pron.</button>
+                        <button type="button" onclick="selectPartOfSpeech('art.')" class="btn-simple text-sm part-of-speech-btn" data-value="art.">art.</button>
+                        <button type="button" onclick="selectPartOfSpeech('num.')" class="btn-simple text-sm part-of-speech-btn" data-value="num.">num.</button>
+                        <button type="button" onclick="selectPartOfSpeech('int.')" class="btn-simple text-sm part-of-speech-btn" data-value="int.">int.</button>
+                    </div>
+                    <input type="hidden" id="newWordPartOfSpeech" value="词组">
+                </div>
+                <div>
+                    <label class="block font-bold mb-2 text-sm">中文释义 *</label>
+                    <input type="text" id="newWordDefinition" placeholder="例如：令人惊奇的；极好的" class="input-simple">
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="addNewWord()" class="btn-primary" style="flex: 1;">确认添加</button>
+                    <button onclick="closeAddWordModal()" class="btn-simple" style="flex: 1;">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加成功提示弹窗 -->
+    <div id="addWordSuccessModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 16px;" id="addWordSuccessIcon">✅</div>
+            <h2 class="font-bold font-xl mb-4" id="addWordSuccessTitle">添加成功！</h2>
+            <div class="text-secondary mb-6" id="addWordSuccessDetails" style="white-space: pre-line;"></div>
+            <button onclick="closeAddWordSuccessModal()" class="btn-primary" style="min-width: 120px;">知道了</button>
+        </div>
+    </div>
+
+    <!-- 学习统计模态框 -->
+    <div id="statisticsModal" class="modal">
+        <div class="modal-content" style="max-width: 95%; width: auto;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold font-xl">学习统计</h2>
+                <button onclick="closeStatistics()" class="btn-simple p-2">×</button>
+            </div>
+            <div class="grid-2">
+                <div class="border-box p-4">
+                    <h3 class="font-bold mb-2">近7天正确率</h3>
+                    <canvas id="accuracyChart"></canvas>
+                </div>
+                <div class="border-box p-4">
+                    <h3 class="font-bold mb-2">每日练习题数</h3>
+                    <canvas id="dailyWordsChart"></canvas>
+                </div>
+                <div class="border-box p-4" style="grid-column: 1 / -1;">
+                    <h3 class="font-bold mb-2">词库学习率</h3>
+                    <div style="height: 300px; position: relative;">
+                        <canvas id="masteryChart" style="height: 100%; width: 100%; display: block;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 错题本模态框 -->
+    <div id="mistakeNotebookModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold font-xl">错题本</h2>
+                <button onclick="closeMistakeNotebook()" class="btn-simple p-2">×</button>
+            </div>
+            <div class="flex gap-2 mb-6">
+                <button onclick="testMistakes()" class="btn-simple">测试错题</button>
+                <button onclick="exportMistakes()" class="btn-simple">导出错题</button>
+            </div>
+            <div id="mistakeList" style="max-height: 400px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- 打卡图生成模态框 - 小红书爆款风格 -->
+    <div id="checkinModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold font-xl">生成打卡图</h2>
+                <button onclick="closeCheckInModal()" class="btn-simple p-2">×</button>
+            </div>
+
+            <!-- 文案编辑区 -->
+            <div class="mb-6">
+                <label class="block font-bold mb-2 text-sm">打卡文案（可修改）</label>
+                <input type="text" id="checkInMessage" class="input-simple w-full" placeholder="系统自动判断..." oninput="debounceUpdatePreview()">
+            </div>
+
+            <!-- 打卡图预览区 -->
+            <div class="mb-6">
+                <div class="text-sm text-secondary mb-3 text-center">实时预览（1080x1080）</div>
+                <div class="flex justify-center">
+                    <canvas id="checkinCanvas" width="1080" height="1080" style="width: 400px; height: 400px; max-width: 100%; aspect-ratio: 1/1; border: 1px solid #E0E0E0; border-radius: 8px; display: block;"></canvas>
+                </div>
+            </div>
+
+            <!-- 功能按钮区 -->
+            <div class="flex gap-4">
+                <button onclick="copyMessageWithTags()" class="btn-simple flex-1" style="padding: 14px;">
+                    📋 复制文案+话题
+                </button>
+                <button onclick="downloadCheckInImage()" class="btn-primary flex-1" style="padding: 14px;">
+                    📥 下载打卡图
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 学习路径页面 -->
+    <div id="learningPathPage" class="hidden" style="position: fixed; top: 60px; left: 0; right: 0; bottom: 0; background: #FFFFFF; z-index: 999; overflow-y: auto; padding: 24px; transition: background-color 0.3s;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <!-- 顶部导航 -->
+            <div class="flex justify-between items-center mb-6">
+                <button onclick="exitLearningPath()" class="btn-simple">← 返回首页</button>
+                <div class="text-center flex-1">
+                    <h2 id="pathTitle" class="font-bold font-xl"></h2>
+                    <p id="pathProgress" class="text-sm text-secondary"></p>
+                </div>
+                <div style="width: 100px;"></div>
+            </div>
+
+            <!-- 今日学习建议 -->
+            <div id="todayTaskBanner" class="mb-6 p-4 border-box" style="display: none;">
+                <div>
+                    <p class="font-bold" style="font-size: 14px; color: #333; margin-bottom: 8px;">💡 今日学习建议</p>
+                    <p class="text-sm" style="color: #666;" id="todayTaskContent"></p>
+                </div>
+            </div>
+
+            <!-- 全局测试模式选择 -->
+            <div class="mb-6 p-4 border-box">
+                <div class="flex justify-between items-center">
+                    <span class="font-bold">当前测试模式：</span>
+                    <div id="learningPathTestModes" class="flex gap-2">
+                        <button onclick="setDefaultTestMode('choice')" id="modeChoice" class="btn-simple text-sm">
+                            <span class="desktop-text">✅ 选择题</span>
+                            <span class="mobile-text" style="display: none;">✅ 选择</span>
+                        </button>
+                        <button onclick="setDefaultTestMode('random')" id="modeRandom" class="btn-simple text-sm">
+                            <span class="desktop-text">🎲 随机抽查</span>
+                            <span class="mobile-text" style="display: none;">🎲 随机</span>
+                        </button>
+                        <button onclick="setDefaultTestMode('dictation')" id="modeDictation" class="btn-simple text-sm">
+                            <span class="desktop-text">🎧 听写测试</span>
+                            <span class="mobile-text" style="display: none;">🎧 听写</span>
+                        </button>
+                        <button onclick="setDefaultTestMode('spelling')" id="modeSpelling" class="btn-simple text-sm">
+                            <span class="desktop-text">✍️ 拼写题</span>
+                            <span class="mobile-text" style="display: none;">✍️ 拼写</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day版块网格 -->
+            <div id="pathDaysGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px;">
+                <!-- 动态生成Day框框 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 测试页面 -->
+    <div id="testPage" class="hidden" style="position: fixed; top: 60px; left: 0; right: 0; bottom: 0; background: #FFFFFF; z-index: 999; overflow-y: auto; padding: 24px; transition: background-color 0.3s;">
+        <div style="max-width: 1152px; margin: 0 auto;">
+            <!-- 模式切换导航栏 -->
+            <div class="mb-4 test-nav-container" style="background: #F5F5F5; padding: 12px; border-radius: 8px;">
+                <div style="display: flex; gap: 8px; justify-content: space-between;">
+                    <button onclick="switchTestMode('choice')" id="navChoice" class="btn-simple test-nav-btn" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">📝 选择题</span>
+                        <span class="mobile-text" style="display: none;">📝 选择</span>
+                    </button>
+                    <button onclick="switchTestMode('random')" id="navRandom" class="btn-simple test-nav-btn" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">🎲 随机抽查</span>
+                        <span class="mobile-text" style="display: none;">🎲 随机</span>
+                    </button>
+                    <button onclick="switchTestMode('dictation')" id="navDictation" class="btn-simple test-nav-btn" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">🎧 听写题</span>
+                        <span class="mobile-text" style="display: none;">🎧 听写</span>
+                    </button>
+                    <button onclick="switchTestMode('spelling')" id="navSpelling" class="btn-simple test-nav-btn" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">✍️ 拼写题</span>
+                        <span class="mobile-text" style="display: none;">✍️ 拼写</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 测试进度（简化版） -->
+            <div class="mb-6">
+                <div class="flex justify-between items-center">
+                    <button onclick="exitTest()" id="testExitBtn" class="btn-simple" style="min-width: 100px;">← 返回首页</button>
+                    <div class="text-center" style="flex: 1; text-align: center;">
+                        <h2 id="testTitle" class="font-bold font-xl mb-2" style="margin: 0;">测试</h2>
+                        <span class="text-secondary" id="testProgress" style="display: block;">本次测试：1/0 题</span>
+                    </div>
+                    <div style="width: 100px;"></div>
+                </div>
+            </div>
+
+            <!-- 随机抽查模式 -->
+            <div id="randomTestMode">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <!-- 收藏按钮（右上角） -->
+                    <button id="favoriteBtn" onclick="toggleFavorite()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 内容区域 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; padding-top: 80px;">
+                        <h3 id="randomWord" class="font-bold" style="font-size: 36px; margin-bottom: 16px;"></h3>
+                        <p id="randomPhonetic" class="text-secondary mb-6"></p>
+                        <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 24px;">
+                            <button onclick="playRandomPronunciation()" class="btn-simple" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                            <button onclick="showRandomAnswer()" class="btn-primary">显示答案</button>
+                        </div>
+                    </div>
+                    <!-- 答案区域 - 固定高度，居中显示 -->
+                    <div style="display: flex; justify-content: center; margin-bottom: 24px;">
+                        <div id="randomAnswer" class="hidden" style="padding: 16px; background: #F5F5F5; border-radius: 8px; width: 100%; max-width: 400px; min-height: 80px; text-align: center;">
+                            <p id="randomPartOfSpeech" class="text-secondary mb-2" style="font-size: 14px;"></p>
+                            <p id="randomDefinition" class="font-bold mb-0" style="font-size: 18px;"></p>
+                        </div>
+                    </div>
+                    <!-- 按钮区域 -->
+                    <div style="margin-top: auto;">
+                        <div id="randomActions" style="display: flex; gap: 8px; justify-content: center;">
+                            <button onclick="prevRandomWord()" class="btn-simple">⬅️ 上一题</button>
+                            <button id="masteredBtn" onclick="markRandomWord(true)" class="btn-simple">✅ 已掌握</button>
+                            <button id="notMasteredBtn" onclick="markRandomWord(false)" class="btn-simple">❌ 未掌握</button>
+                            <button id="nextBtn" onclick="nextRandomWord()" class="btn-simple">➡️ 下一个</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 听写测试模式 -->
+            <div id="dictationTestMode">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <!-- 收藏按钮（右上角） -->
+                    <button id="favoriteBtnDictation" onclick="toggleFavoriteDictation()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 内容区域 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
+                        <div class="mb-6" style="margin-top: 40px;">
+                            <button onclick="playPronunciation()" class="btn-simple" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                        </div>
+                        <input type="text" id="dictationInput" class="input-simple" style="max-width: 300px; text-align: center; font-size: 24px; padding: 12px;" placeholder="输入单词拼写...">
+                    </div>
+                    <!-- 固定高度spacer，补偿听写题缺少的定义和词性文字，确保按键位置和拼写题完全一致 -->
+                    <div style="height: 50px;"></div>
+                    <!-- 答案区域 - 固定高度，居中显示，占用固定空间 -->
+                    <div style="display: flex; justify-content: center; height: 200px;">
+                        <div id="dictationResult" style="visibility: hidden; height: 200px; padding: 20px; background: #F5F5F5; border-radius: 8px; width: 100%; max-width: 400px; text-align: center;">
+                            <p id="dictationFeedback" class="font-bold mb-3" style="font-size: 18px;"></p>
+                            <p id="dictationCorrectAnswer" class="text-secondary mb-0" style="font-size: 16px;"></p>
+                        </div>
+                    </div>
+                    <!-- 额外间距，增加答案框和按钮之间的距离 -->
+                    <div style="height: 30px;"></div>
+                    <!-- 按钮区域 - 固定在底部 -->
+                    <div style="margin-top: 60px; margin-bottom: 40px;">
+                        <!-- 提交按钮 - 固定高度 -->
+                        <div style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="submitDictation()" class="btn-primary">提交</button>
+                        </div>
+                        <!-- 导航按钮 - 固定高度 -->
+                        <div id="dictationNavigation" style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="prevDictationWord()" class="btn-simple">⬅️ 上一题</button>
+                            <button onclick="nextDictationWord()" class="btn-simple">➡️ 下一题</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 拼写题测试模式 -->
+            <div id="spellingTestMode">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <!-- 收藏按钮（右上角） -->
+                    <button id="favoriteBtnSpelling" onclick="toggleFavoriteSpelling()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 内容区域 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 25px;">
+                        <!-- 定义和词性横向排列 -->
+                        <div style="display: flex; align-items: center; gap: 16px; margin-top: 30px; margin-bottom: 35px;">
+                            <p id="spellingPartOfSpeech" class="text-secondary mb-0" style="font-size: 18px;"></p>
+                            <p id="spellingDefinition" class="font-bold mb-0" style="font-size: 28px;"></p>
+                        </div>
+                        <div style="margin-bottom: 35px;">
+                            <button onclick="playSpellingPronunciation()" class="btn-simple" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                        </div>
+                        <input type="text" id="spellingInput" class="input-simple" style="max-width: 300px; text-align: center; font-size: 24px; padding: 12px;" placeholder="输入单词拼写...">
+                    </div>
+                    <!-- 答案区域 - 固定高度，居中显示，占用固定空间 -->
+                    <div style="display: flex; justify-content: center; height: 120px;">
+                        <div id="spellingResult" style="visibility: hidden; height: 120px; padding: 16px; background: #F5F5F5; border-radius: 8px; width: 100%; max-width: 400px; text-align: center;">
+                            <p id="spellingFeedback" class="font-bold mb-2" style="font-size: 20px;"></p>
+                            <p id="spellingCorrectAnswer" class="text-secondary mb-0" style="font-size: 16px;"></p>
+                        </div>
+                    </div>
+                    <!-- 额外间距，增加答案框和按钮之间的距离 -->
+                    <div style="height: 40px;"></div>
+                    <!-- 按钮区域 - 固定在底部 -->
+                    <div style="margin-top: 50px; margin-bottom: 50px;">
+                        <!-- 提交按钮 - 固定高度 -->
+                        <div style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="submitSpelling()" class="btn-primary">提交</button>
+                        </div>
+                        <!-- 导航按钮 - 固定高度 -->
+                        <div id="spellingNavigation" style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="prevSpellingWord()" class="btn-simple">⬅️ 上一题</button>
+                            <button onclick="nextSpellingWord()" class="btn-simple">➡️ 下一题</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 选择题测试模式 -->
+            <div id="choiceTestMode">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <!-- 收藏按钮（右上角） -->
+                    <button id="favoriteBtnChoice" onclick="toggleFavoriteChoice()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 题目和选项区域 -->
+                    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <h3 id="choiceWord" class="font-bold" style="font-size: 32px; margin-bottom: 10px;"></h3>
+                        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px;">
+                            <p id="choicePartOfSpeech" class="text-secondary" style="margin: 0 8px 0 0; font-size: 14px;"></p>
+                            <p id="choicePhonetic" class="text-secondary" style="margin: 0; font-size: 14px;"></p>
+                        </div>
+                        <button onclick="playChoicePronunciation()" class="btn-simple mb-4" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                        <div id="choiceOptions" style="width: 100%; max-width: 450px; margin-bottom: 10px;"></div>
+                    </div>
+                    <!-- 答案区域 - 固定高度，始终占用空间 -->
+                    <div style="height: 90px;">
+                        <div id="choiceFeedback" style="visibility: hidden; height: 90px; padding: 4px 0 12px 0; text-align: center;">
+                            <p id="choiceFeedbackText" class="font-bold mb-1" style="font-size: 22px;"></p>
+                            <p id="choiceCorrectAnswer" class="text-secondary mb-0"></p>
+                        </div>
+                    </div>
+                    <!-- 导航按钮 -->
+                    <div id="choiceNavigation" style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center; margin-bottom: 30px;">
+                        <button onclick="prevChoiceQuestion()" class="btn-simple">⬅️ 上一题</button>
+                        <button onclick="tryNextChoiceQuestion()" class="btn-simple" id="choiceNextButton">➡️ 下一题</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 测试结果 -->
+            <div id="testResult" class="hidden">
+                <div class="border-box p-8 text-center">
+                    <h3 class="font-bold mb-6" style="font-size: 28px;">测试完成！</h3>
+                    <div class="grid-3 mb-8">
+                        <div class="border-box p-4">
+                            <p class="font-bold" style="font-size: 36px; color: #000000;" id="resultMastered">0</p>
+                            <p class="text-secondary">已掌握</p>
+                        </div>
+                        <div class="border-box p-4">
+                            <p class="font-bold" style="font-size: 36px; color: #999999;" id="resultNotMastered">0</p>
+                            <p class="text-secondary">未掌握</p>
+                        </div>
+                        <div class="border-box p-4">
+                            <p class="font-bold" style="font-size: 36px;" id="resultAccuracy">0%</p>
+                            <p class="text-secondary">正确率</p>
+                        </div>
+                    </div>
+                    <p id="mistakeMessage" class="text-secondary mb-6"></p>
+                    <div id="resultActions" class="flex gap-4 justify-center">
+                        <!-- Day学习模式按钮 -->
+                        <div id="dayLearningButtons" class="flex gap-4 justify-center" style="display: none;">
+                            <button onclick="returnToLearningPath()" class="btn-simple">🗺️ 返回学习路径</button>
+                            <button onclick="restartTest()" class="btn-simple">🔄 再学一遍</button>
+                        </div>
+                        <!-- 复习完成且有新学任务时显示 -->
+                        <div id="continueLearningButtons" class="flex gap-4 justify-center" style="display: none;">
+                            <button onclick="returnToLearningPath()" class="btn-simple">🗺️ 返回学习路径</button>
+                            <button onclick="continueNextDay()" class="btn-primary">📖 继续学习新Day</button>
+                        </div>
+                        <!-- 普通模式按钮 -->
+                        <div id="normalButtons" class="flex gap-4 justify-center">
+                            <button onclick="restartTest()" class="btn-simple">重新测试</button>
+                            <button onclick="exitTest()" class="btn-simple">返回首页</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 艾宾浩斯设置模态框 -->
+    <div id="ebbinghausSettingsModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold font-xl">艾宾浩斯设置</h2>
+                <button onclick="closeEbbinghausSettings()" class="btn-simple p-2">×</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- 复习节点设置 -->
+                <div>
+                    <h3 class="font-bold mb-3">复习节点（单位：天）</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <div style="flex: 1; min-width: 100px;">
+                            <label class="text-sm text-secondary mb-1">节点1</label>
+                            <input type="number" id="interval1" class="input-simple" value="0" min="0">
+                        </div>
+                        <div style="flex: 1; min-width: 100px;">
+                            <label class="text-sm text-secondary mb-1">节点2</label>
+                            <input type="number" id="interval2" class="input-simple" value="2" min="0">
+                        </div>
+                        <div style="flex: 1; min-width: 100px;">
+                            <label class="text-sm text-secondary mb-1">节点3</label>
+                            <input type="number" id="interval3" class="input-simple" value="4" min="0">
+                        </div>
+                        <div style="flex: 1; min-width: 100px;">
+                            <label class="text-sm text-secondary mb-1">节点4</label>
+                            <input type="number" id="interval4" class="input-simple" value="7" min="0">
+                        </div>
+                        <div style="flex: 1; min-width: 100px;">
+                            <label class="text-sm text-secondary mb-1">节点5</label>
+                            <input type="number" id="interval5" class="input-simple" value="15" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 复习优先级 -->
+                <div>
+                    <h3 class="font-bold mb-3">复习优先级</h3>
+                    <div class="flex flex-col gap-2">
+                        <label class="flex items-center gap-2" style="cursor: pointer;">
+                            <input type="radio" name="reviewPriority" value="mistakes" checked>
+                            <span class="text-sm">优先复习错题</span>
+                        </label>
+                        <label class="flex items-center gap-2" style="cursor: pointer;">
+                            <input type="radio" name="reviewPriority" value="recent7days">
+                            <span class="text-sm">优先复习近7天未掌握词</span>
+                        </label>
+                        <label class="flex items-center gap-2" style="cursor: pointer;">
+                            <input type="radio" name="reviewPriority" value="random">
+                            <span class="text-sm">随机复习</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button onclick="saveEbbinghausSettings()" class="btn-primary" style="flex: 1;">保存设置</button>
+                <button onclick="previewEbbinghausSettings()" class="btn-simple" style="flex: 1;">预览规则</button>
+                <button onclick="resetEbbinghausSettings()" class="btn-simple" style="flex: 1;">恢复默认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 首次使用引导模态框 -->
+    <div id="onboardingModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold font-xl">🎉 欢迎使用豹豹宝背词工具！</h2>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <p class="text-secondary mb-4">为了给你制定最适合的学习计划，请告诉我们你的考试信息：</p>
+
+                <!-- 考试日期 -->
+                <div class="mb-4">
+                    <label class="block text-sm font-bold mb-2">📅 考试日期</label>
+                    <input type="date" id="examDateInput" class="input-field" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+
+                <!-- 目标分数 -->
+                <div class="mb-4">
+                    <label class="block text-sm font-bold mb-2">🎯 目标分数</label>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="radio" name="targetScore" value="425" checked>
+                            <span>425分（及格）</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="radio" name="targetScore" value="500">
+                            <span>500分（良好）</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="radio" name="targetScore" value="550">
+                            <span>550分+（优秀）</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 每日学习时间 -->
+                <div class="mb-4">
+                    <label class="block text-sm font-bold mb-2">⏰ 每日学习时间</label>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="radio" name="dailyTime" value="30">
+                            <span>30分钟</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="radio" name="dailyTime" value="60" checked>
+                            <span>1小时</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="radio" name="dailyTime" value="120">
+                            <span>2小时</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 智能推荐 -->
+                <div class="p-4" style="background: #F5F5F5; border-radius: 8px; margin-bottom: 20px;">
+                    <p class="text-sm font-bold mb-2">💡 智能推荐：</p>
+                    <div id="recommendationText" class="text-sm text-secondary">
+                        正在计算...
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <button onclick="saveOnboardingSettings()" class="btn-primary" style="flex: 2;">开始学习</button>
+                <button onclick="skipOnboarding()" class="btn-simple" style="flex: 1;">稍后再设置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 学习计划设置模态框 -->
+    <script src="app.js?v=20260331800"></script>
+    <script>
+        // 修复：统一处理所有测试模式的显示
+        // 覆盖app.js中的函数，用setProperty覆盖CSS
+        window.showRandomAnswer = function() {
+            var answerDiv = document.getElementById('randomAnswer');
+            var actionsDiv = document.getElementById('randomActions');
+
+            if (answerDiv) {
+                answerDiv.style.setProperty('display', 'block', 'important');
+            }
+
+            if (actionsDiv) {
+                actionsDiv.style.setProperty('display', 'flex', 'important');
+            }
+        };
+
+        // 原始的switchTestMode会调用classList.remove('hidden')
+        // 我们需要确保它也能正常工作
+        const originalSwitchTestMode = window.switchTestMode;
+        window.switchTestMode = function(mode) {
+            // 检查是否在结果页面
+            var testResult = document.getElementById('testResult');
+            var isOnResultPage = testResult && !testResult.classList.contains('hidden');
+
+            // 检查测试是否已完成（最后一题已做完）
+            var isTestCompleted = false;
+            try {
+                if (typeof currentWordIndex !== 'undefined' &&
+                    typeof testWords !== 'undefined' &&
+                    testWords.length > 0 &&
+                    currentWordIndex >= testWords.length - 1) {
+                    isTestCompleted = true;
+                }
+            } catch (e) {
+                // 静默处理错误
+            }
+
+            // 如果在结果页面或测试已完成，调用原始函数处理
+            if (isOnResultPage || isTestCompleted) {
+                try {
+                    originalSwitchTestMode.call(this, mode);
+                } catch (e) {
+                    // 静默处理错误
+                }
+                return;
+            }
+
+            // 测试未完成，正常切换模式
+            try {
+                originalSwitchTestMode.call(this, mode);
+            } catch (e) {
+                // 静默处理错误
+            }
+        };
+    </script>
+</body>
+</html>

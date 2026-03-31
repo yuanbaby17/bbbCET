@@ -1,0 +1,2514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>错题本 - 豹豹宝四六级背单词</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #000000;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .dark-mode {
+            background-color: #222222;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .border-box {
+            background: #333333;
+            border-color: #444444;
+            color: #FFFFFF;
+        }
+
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-bottom: 1px solid #999;
+            z-index: 1000;
+        }
+        .dark-mode .top-navbar {
+            background: #222222;
+            border-bottom: 1px solid #444444;
+        }
+        .dark-mode .font-lg {
+            color: #FFFFFF;
+        }
+        .dark-mode .text-secondary {
+            color: #CCCCCC;
+        }
+        .dark-mode .text-primary {
+            color: #FFFFFF;
+        }
+        .dark-mode h1 {
+            color: #FFFFFF;
+        }
+
+        /* 词库名称标签夜间模式 */
+        .dark-mode .text-xs[style*="background: #f0f0f0"] {
+            background: #444444 !important;
+            color: #FFFFFF !important;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+            padding-top: 80px;
+        }
+        .border-box {
+            border: 1px solid #999999;
+            border-radius: 8px;
+            background: #FFFFFF;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+        .dark-mode .border-box {
+            background: #333333;
+            border-color: #444444;
+            color: #FFFFFF;
+        }
+        .dark-mode .border-box strong {
+            color: #FFFFFF;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: #000000;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 4px;
+        }
+        .btn:hover { background: #F5F5F5; }
+        .btn.active { background: #000000; color: #FFFFFF; }
+
+        /* 夜间模式按钮样式 */
+        .dark-mode .btn {
+            background: #FFFFFF;
+            color: #000000;
+            border-color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        .dark-mode .btn:hover {
+            background: #F5F5F5;
+            border-color: #F5F5F5;
+        }
+
+        .dark-mode .btn.active {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: #000000;
+        }
+        .btn-simple {
+            background: #FFFFFF;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: #000000;
+            cursor: pointer;
+            font-size: 14px;
+            min-width: 80px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        .btn-simple:hover { background: #F5F5F5; }
+        .btn-simple.active { background: #000000; color: #FFFFFF; }
+        .dark-mode .btn-simple {
+            background: #333333;
+            border-color: #444444;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .btn-simple:hover {
+            background: #444444;
+        }
+
+        .dark-mode .btn-simple.active {
+            background: #FFFFFF;
+            color: #000000;
+            border-color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        /* 选项按钮 */
+        .option-btn {
+            width: 100%;
+            padding: 16px;
+            margin: 8px 0;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            background: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+            text-align: left;
+            color: #000000;
+        }
+
+        .option-btn:hover {
+            background: #F5F5F5;
+        }
+
+        .option-btn.correct {
+            background: #F5F5F5;
+            border-color: #000000;
+        }
+
+        .option-btn.wrong {
+            background: #FFF5F5;
+            border-color: #CCCCCC;
+            color: #999999;
+            text-decoration: line-through;
+        }
+
+        .dark-mode .option-btn {
+            background: #222222;
+            border-color: #666666;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .option-btn:hover {
+            background: #333333;
+        }
+
+        .dark-mode .option-btn.correct {
+            background: #4CAF50;
+            border-color: #4CAF50;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .option-btn.wrong {
+            background: #F44336;
+            border-color: #F44336;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .option-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* 选择题反馈文本样式 */
+        .choice-feedback-correct {
+            color: #4CAF50;
+        }
+
+        .choice-feedback-wrong {
+            color: #999999;
+        }
+
+        .mistake-item {
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #FFFFFF;
+        }
+        .dark-mode .mistake-item {
+            background: #333333;
+            border-color: #444444;
+        }
+        .dark-mode .mistake-item strong {
+            color: #FFFFFF;
+        }
+        .dark-mode .mistake-item > div:last-child {
+            color: #FFFFFF;
+        }
+        .dark-mode .definition-text {
+            color: #FFFFFF;
+        }
+
+        /* 随机抽查按钮默认样式 - 极简黑白风 */
+        button[onclick="markMistakeRandomWord(true)"].btn-simple,
+        button[onclick="markMistakeRandomWord(false)"].btn-simple {
+            background: #F5F5F5;
+            border: 1px solid #999999;
+            color: #333333;
+            transition: background 0.2s ease;
+        }
+
+        /* 随机抽查按钮选中状态 - 日间模式（和btn-primary一样的黑色） */
+        button[onclick="markMistakeRandomWord(true)"].btn-simple.random-btn-selected,
+        button[onclick="markMistakeRandomWord(false)"].btn-simple.random-btn-selected {
+            background: #000000 !important;
+            border: 1px solid #000000 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* 夜间模式下的随机抽查按钮 - 默认状态 */
+        .dark-mode button[onclick="markMistakeRandomWord(true)"].btn-simple,
+        .dark-mode button[onclick="markMistakeRandomWord(false)"].btn-simple {
+            background: #333333;
+            border: 1px solid #555555;
+            color: #AAAAAA;
+        }
+
+        /* 夜间模式下的随机抽查按钮 - 选中状态（和btn-primary一样的白色） */
+        .dark-mode button[onclick="markMistakeRandomWord(true)"].btn-simple.random-btn-selected,
+        .dark-mode button[onclick="markMistakeRandomWord(false)"].btn-simple.random-btn-selected {
+            background: #FFFFFF !important;
+            border: 1px solid #FFFFFF !important;
+            color: #000000 !important;
+        }
+
+        .error-badge {
+            display: inline-block;
+            background: #ff4444;
+            color: #FFFFFF;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+        .flex { display: flex; gap: 8px; }
+        .font-bold { font-weight: bold; }
+        .font-lg { font-size: 18px; }
+        .font-xl { font-size: 20px; }
+        .text-xs { font-size: 12px; }
+        .text-sm { font-size: 14px; }
+        .text-secondary { color: #666666; }
+        .text-primary { color: #000000; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: 8px; }
+        .gap-4 { gap: 16px; }
+        .p-2 { padding: 8px; }
+        .p-4 { padding: 16px; }
+        .p-6 { padding: 24px; }
+
+        h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #000000;
+            text-align: center;
+        }
+
+        /* 测试界面样式 */
+        .test-nav-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .test-nav-btn.active {
+            background: #000000;
+            color: #FFFFFF;
+            border: 2px solid #000000;
+            font-weight: bold;
+        }
+
+        .dark-mode .test-nav-btn {
+            background: #333333;
+            color: #CCCCCC;
+            border: 1px solid #444444;
+        }
+
+        .btn-primary {
+            background: #000000;
+            border: 1px solid #000000;
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: #FFFFFF;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            min-width: 80px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #333333;
+            border-color: #333333;
+        }
+
+        .btn-primary:active {
+            background: #333333;
+            border-color: #333333;
+        }
+
+        .dark-mode .test-nav-btn.active {
+            background: #FFFFFF;
+            color: #000000;
+            border: 1px solid #FFFFFF;
+            font-weight: bold;
+        }
+
+        .dark-mode .btn-primary {
+            background: #FFFFFF;
+            border-color: #FFFFFF;
+            color: #000000;
+        }
+
+        .dark-mode .btn-primary:hover {
+            background: #F5F5F5;
+            border-color: #F5F5F5;
+        }
+
+        .dark-mode input {
+            background: #333333;
+            border-color: #444444;
+            color: #FFFFFF;
+        }
+
+        .dark-mode input::placeholder {
+            color: #999999;
+        }
+
+        .dark-mode input:focus {
+            outline: none;
+            border-color: #666666;
+        }
+
+        /* 确保所有文本在夜间模式下可见 */
+        .dark-mode .font-bold {
+            color: #FFFFFF;
+        }
+
+        .dark-mode #mistakeTestProgress {
+            color: #FFFFFF;
+        }
+
+        .dark-mode #mistakeChoiceWord,
+        .dark-mode #mistakeSpellingDefinition,
+        .dark-mode #mistakeDictationFeedback {
+            color: #FFFFFF;
+        }
+
+        .dark-mode #mistakeRandomWord {
+            color: #FFFFFF;
+        }
+
+        .dark-mode #mistakeRandomPhonetic {
+            color: #CCCCCC;
+        }
+
+        .dark-mode #mistakeRandomAnswer {
+            background: #2A2A2A !important;
+            border: 1px solid #444444 !important;
+        }
+
+        /* 夜间模式测试页面答案区域 */
+        .dark-mode #mistakeRandomAnswer {
+            background: #2A2A2A !important;
+            border: 1px solid #555555;
+        }
+
+        /* 听写题答案框 - 深色背景,方便阅读 */
+        .dark-mode #mistakeDictationResult {
+            background: #3A3A3A !important;
+            border: 1px solid #4A4A4A;
+        }
+
+        /* 拼写题答案框 - 日间和夜间模式都不要框框 */
+        #mistakeSpellingResult {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        /* 选择题答案夜间模式 - 不要框框,只要文字 */
+        .dark-mode #mistakeChoiceFeedback {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        .dark-mode #mistakeRandomPartOfSpeech {
+            color: #CCCCCC;
+        }
+
+        .dark-mode #mistakeRandomDefinition {
+            color: #FFFFFF;
+        }
+
+        .dark-mode #mistakeTestTitle {
+            color: #FFFFFF;
+        }
+
+        .dark-mode #mistakeTestProgress {
+            color: #CCCCCC;
+        }
+
+        /* 测试模式导航背景的夜间模式 */
+        .dark-mode .border-box[style*="background: #F5F5F5"] {
+            background: #2A2A2A !important;
+            border: 1px solid #444444 !important;
+        }
+
+        /* 夜间模式 - 测试模式导航栏背景 */
+        .dark-mode .test-nav-container {
+            background: #2A2A2A !important;
+        }
+
+        /* 夜间模式 - 测试模式导航按钮样式 */
+        .dark-mode .test-nav-container .btn-simple {
+            background: transparent !important;
+            border-color: #666666 !important;
+            color: #CCCCCC !important;
+        }
+
+        .dark-mode .test-nav-container .btn-simple:hover {
+            background: #333333 !important;
+        }
+
+        /* 夜间模式 - 测试模式导航按钮active状态 */
+        .dark-mode .test-nav-container .btn-simple.active {
+            background: #FFFFFF !important;
+            color: #000000 !important;
+            border-color: #FFFFFF !important;
+        }
+
+        .input-simple {
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 14px;
+            background: #F5F5F5;
+            color: #000000;
+        }
+
+        .input-simple:focus {
+            background: #EEEEEE;
+        }
+
+        .dark-mode .input-simple {
+            background: #2A2A2A;
+            border-color: #666666;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .input-simple:focus {
+            background: #333333;
+        }
+
+        /* ==================== 统一的星星收藏按钮样式 ==================== */
+        .star-favorite-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: all 0.2s ease;
+        }
+
+        /* SVG 图标容器 */
+        .star-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+        }
+
+        /* SVG 路径样式 - 固定金色边框 */
+        .star-icon path {
+            transition: all 0.2s ease;
+            stroke-width: 1.5;
+            stroke: #FFD700;
+        }
+
+        /* 未收藏状态 - 金色边框 + 透明填充 */
+        .star-favorite-btn:not(.active) .star-icon path {
+            fill: none;
+            stroke: #FFD700;
+            stroke-width: 1.5;
+        }
+
+        /* 已收藏状态 - 金色填充 + 金色边框（填满边框） */
+        .star-favorite-btn.active .star-icon path {
+            fill: #FFD700;
+            stroke: #FFD700;
+            stroke-width: 1.5;
+        }
+
+        /* 夜间模式 - 未收藏状态 */
+        .dark-mode .star-favorite-btn:not(.active) .star-icon path {
+            stroke: #FFD700;
+        }
+
+        /* 夜间模式 - 已收藏状态 */
+        .dark-mode .star-favorite-btn.active .star-icon path {
+            fill: #FFD700;
+            stroke: #FFD700;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+        }
+
+        .p-4 {
+            padding: 16px;
+        }
+
+        .p-8 {
+            padding: 32px;
+        }
+
+        .p-10 {
+            padding: 40px;
+        }
+
+        .mb-0 {
+            margin-bottom: 0;
+        }
+
+        .mb-1 {
+            margin-bottom: 4px;
+        }
+
+        .mb-2 {
+            margin-bottom: 8px;
+        }
+
+        .mb-3 {
+            margin-bottom: 12px;
+        }
+
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+
+        .mb-6 {
+            margin-bottom: 24px;
+        }
+
+        .mb-8 {
+            margin-bottom: 32px;
+        }
+
+        .mt-4 {
+            margin-top: 16px;
+        }
+
+        .mt-6 {
+            margin-top: 24px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* 结果页面统计数字样式 */
+        .result-stat-success,
+        .result-stat-error,
+        .result-stat-accuracy {
+            font-size: 36px;
+            color: #000000; /* 日间模式：黑色 */
+        }
+
+        /* 夜间模式下的结果页面样式 */
+        body.dark-mode .result-stat-success,
+        body.dark-mode .result-stat-error,
+        body.dark-mode .result-stat-accuracy {
+            color: #FFFFFF; /* 夜间模式：白色 */
+        }
+
+        .border-box.mb-4 {
+            margin-bottom: 16px;
+        }
+
+        .border-box.mb-6 {
+            margin-bottom: 24px;
+        }
+
+        /* 自定义确认框样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #000000;
+        }
+
+        .dark-mode .modal-title {
+            color: #FFFFFF;
+        }
+
+        .modal-message {
+            font-size: 15px;
+            margin-bottom: 24px;
+            color: #666666;
+            line-height: 1.6;
+        }
+
+        .dark-mode .modal-message {
+            color: #CCCCCC;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .modal-btn-cancel {
+            background: #F5F5F5;
+            color: #000000;
+            border: 1px solid #999999;
+        }
+
+        .modal-btn-cancel:hover {
+            background: #E0E0E0;
+        }
+
+        .dark-mode .modal-btn-cancel {
+            background: #444444;
+            color: #FFFFFF;
+            border-color: #666666;
+        }
+
+        .dark-mode .modal-btn-cancel:hover {
+            background: #555555;
+        }
+
+        .modal-btn-confirm {
+            background: #dc3545;
+            color: #FFFFFF;
+            border: 1px solid #dc3545;
+        }
+
+        .modal-btn-confirm:hover {
+            background: #c82333;
+        }
+
+        /* 分页样式 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            padding: 16px 0;
+        }
+
+        .pagination-btn {
+            padding: 8px 16px;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: #000000;
+            cursor: pointer;
+            font-size: 14px;
+            min-width: 40px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: #F5F5F5;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pagination-btn.active {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: #000000;
+            font-weight: bold;
+        }
+
+        .dark-mode .pagination-btn {
+            background: #333333;
+            border-color: #444444;
+            color: #FFFFFF;
+        }
+
+        .dark-mode .pagination-btn:hover:not(:disabled) {
+            background: #444444;
+        }
+
+        .dark-mode .pagination-btn.active {
+            background: #FFFFFF;
+            color: #000000;
+            border-color: #FFFFFF;
+        }
+
+        .pagination-info {
+            font-size: 14px;
+            color: #666666;
+            margin: 0 12px;
+        }
+
+        .dark-mode .pagination-info {
+            color: #CCCCCC;
+        }
+
+        /* 手机端分页优化 */
+        @media (max-width: 768px) {
+            /* 减小主内容区内边距 */
+            #mainContent {
+                padding: 16px !important;
+                padding-top: 70px !important;
+            }
+
+            /* 按钮优化 */
+            .btn-simple,
+            .btn-primary {
+                padding: 8px 12px !important;
+                font-size: 14px !important;
+                min-width: 60px !important;
+            }
+
+            /* 导航栏优化 - 减小红红书标签左边距 */
+            #topNavbar span.text-xs[style*="margin-left"] {
+                margin-left: 1px !important;
+            }
+
+            /* 词库卡片优化 */
+            .border-box {
+                padding: 12px !important;
+            }
+
+            /* 网格布局 - 手机上单列 */
+            .grid-2 {
+                grid-template-columns: 1fr !important;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr !important;
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .pagination-btn {
+                padding: 6px 12px;
+                font-size: 13px;
+                min-width: 36px;
+            }
+
+            .pagination-info {
+                width: 100%;
+                text-align: center;
+                margin: 8px 0 0 0;
+            }
+
+            #firstPageBtn, #lastPageBtn {
+                display: none;
+            }
+
+            /* 测试页面导航按钮 - 手机端显示两个字 */
+            .test-nav-btn .desktop-text {
+                display: none !important;
+            }
+
+            .test-nav-btn .mobile-text {
+                display: inline !important;
+            }
+
+            /* 测试页面导航按钮样式优化 */
+            .test-nav-btn {
+                font-size: 13px !important;
+                padding: 8px 10px !important;
+                white-space: nowrap !important;
+            }
+        }
+
+        /* 手机端优化 - 767px及以下 */
+        @media (max-width: 767px) {
+            /* 按钮区域固定在答案下方 */
+            #mistakeRandomTestMode .border-box {
+                padding-bottom: 16px !important;
+            }
+
+            /* 按钮区域固定位置 */
+            #mistakeRandomTestMode .border-box > div[style*="margin-top: auto"] {
+                margin-top: 0 !important;
+                position: absolute !important;
+                bottom: 60px !important;
+                left: 0 !important;
+                right: 0 !important;
+            }
+
+            /* 答案区域的父容器固定高度 */
+            #mistakeRandomTestMode .border-box > div[style*="display: flex"][style*="justify-content: center"] {
+                min-height: 120px !important;
+            }
+
+            /* 随机抽查按钮样式 - 单行紧凑布局 */
+            #mistakeRandomActions {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                gap: 4px !important;
+                padding: 0 8px !important;
+                justify-content: space-between !important;
+            }
+
+            #mistakeRandomActions button {
+                font-size: 14px !important;
+                padding: 10px 6px !important;
+                flex: 1 !important;
+                line-height: 1.2 !important;
+                height: auto !important;
+                box-sizing: border-box !important;
+                border-radius: 8px !important;
+                white-space: nowrap !important;
+            }
+
+            /* 保持标题字体大小，不缩小 */
+            .border-box .font-xl {
+                font-size: 20px !important;
+            }
+
+            /* 缩小按钮间距 */
+            .border-box .flex.gap-2 {
+                gap: 4px !important;
+            }
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #FFFFFF;
+            border: 1px solid #999999;
+            border-radius: 8px;
+            padding: 24px;
+            width: 500px;
+            max-width: calc(100% - 48px);
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* 手机端适配 */
+        .dark-mode .modal-content {
+            background: #222222;
+        }
+
+        /* 平板设备 - 调整选择题布局，整体上移，按钮离底部有距离 */
+        @media (min-width: 600px) and (max-width: 1200px) {
+            #mistakeChoiceTestMode .border-box.p-10 {
+                padding-top: 20px !important;
+                padding-bottom: 20px !important;
+            }
+
+            #mistakeChoiceTestMode .border-box.p-10 > div[style*="flex: 1"] {
+                justify-content: center !important;
+                flex: 0.8 !important;
+            }
+
+            #mistakeChoiceNavigation {
+                margin-bottom: 50px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div id="topNavbar" class="top-navbar">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px;">
+            <div class="flex justify-between items-center">
+                <!-- 左上角品牌标识 -->
+                <div class="flex items-center gap-2">
+                    <span style="font-size: 24px; color: #999999;">📖</span>
+                    <span class="font-bold font-lg">四六级助手</span>
+                    <span class="text-xs text-secondary" style="margin-left: 4px;">小红书·豹豹宝</span>
+                </div>
+                <!-- 右侧功能按钮 -->
+                <div class="flex gap-2">
+                    <button id="darkModeIcon" onclick="toggleDarkMode()" class="btn-simple">🌙</button>
+                    <button onclick="showHelp()" class="btn-simple">❓</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <!-- 返回首页按钮在导航栏下方 -->
+        <div class="flex justify-between items-center" style="margin-bottom: 16px;">
+            <div id="backToHomeBtn">
+                <button onclick="location.href='index.html'" class="btn-simple">🏠 返回首页</button>
+            </div>
+            <h1 class="font-xl" style="margin: 0; flex: 1; text-align: center;">错题本</h1>
+            <button id="clearMistakesBtn" onclick="clearAllMistakes()" class="btn-simple" style="color: #dc3545; padding: 8px 16px; white-space: nowrap;">🗑️ 清空</button>
+        </div>
+
+        <div class="border-box">
+            <div class="flex justify-between items-center">
+                <strong>错题统计：<span id="totalCount">0</span> 道错题</strong>
+                <button onclick="startMistakesTest()" class="btn-primary" style="padding: 10px 24px; font-size: 15px;">📝 开始测试</button>
+            </div>
+        </div>
+
+        <div class="border-box">
+            <div class="flex items-center gap-2">
+                <strong>筛选词库：</strong>
+                <button id="btn-all" class="btn-simple active" onclick="filterMistakes('all')">全部</button>
+                <button id="btn-cet4" class="btn-simple" onclick="filterMistakes('cet4')">四级</button>
+                <button id="btn-cet6" class="btn-simple" onclick="filterMistakes('cet6')">六级</button>
+            </div>
+        </div>
+
+        <!-- 自定义确认框 -->
+        <div id="confirmModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3 id="modalTitle" class="modal-title">确认操作</h3>
+                <p id="modalMessage" class="modal-message"></p>
+                <div class="modal-buttons">
+                    <button onclick="closeModal()" class="modal-btn modal-btn-cancel">取消</button>
+                    <button id="modalConfirmBtn" class="modal-btn modal-btn-confirm">确定</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mistakesList"></div>
+
+        <!-- 分页组件 -->
+        <div id="pagination" class="pagination" style="display: none;">
+            <button id="firstPageBtn" class="pagination-btn" onclick="goToPage(1)">⏮</button>
+            <button id="prevPageBtn" class="pagination-btn" onclick="goToPage(currentPage - 1)">◀</button>
+            <div id="pageNumbers" style="display: flex; gap: 8px;"></div>
+            <button id="nextPageBtn" class="pagination-btn" onclick="goToPage(currentPage + 1)">▶</button>
+            <button id="lastPageBtn" class="pagination-btn" onclick="goToPage(totalPages)">⏭</button>
+            <span id="paginationInfo" class="pagination-info"></span>
+        </div>
+
+        <div id="emptyState" style="text-align: center; padding: 40px; display: none;">
+            <p style="font-size: 18px; margin-bottom: 16px;">🎉 暂无错题</p>
+            <p style="color: #999; margin-bottom: 24px;">太棒了！继续加油</p>
+            <button onclick="location.href='index.html'" class="btn-primary">📝 返回首页去做题</button>
+        </div>
+
+        <!-- 测试界面 -->
+        <div id="mistakeTestInterface" style="display: none;">
+            <!-- 测试模式导航 -->
+            <div class="mb-4 test-nav-container" style="background: #F5F5F5; padding: 12px; border-radius: 8px;">
+                <div style="display: flex; gap: 8px; justify-content: space-between;">
+                    <button id="navChoice" class="btn-simple test-nav-btn" onclick="switchMistakeTestMode('choice')" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">📝 选择题</span>
+                        <span class="mobile-text" style="display: none;">📝 选择</span>
+                    </button>
+                    <button id="navRandom" class="btn-simple test-nav-btn" onclick="switchMistakeTestMode('random')" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">🎲 随机抽查</span>
+                        <span class="mobile-text" style="display: none;">🎲 随机</span>
+                    </button>
+                    <button id="navDictation" class="btn-simple test-nav-btn" onclick="switchMistakeTestMode('dictation')" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">🎧 听写题</span>
+                        <span class="mobile-text" style="display: none;">🎧 听写</span>
+                    </button>
+                    <button id="navSpelling" class="btn-simple test-nav-btn" onclick="switchMistakeTestMode('spelling')" style="flex: 1; padding: 10px;">
+                        <span class="desktop-text">✍️ 拼写题</span>
+                        <span class="mobile-text" style="display: none;">✍️ 拼写</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 测试进度（简化版） -->
+            <div class="mb-6">
+                <div class="flex justify-between items-center">
+                    <button onclick="exitMistakeTest()" class="btn-simple" style="min-width: 100px;">← 返回错题本</button>
+                    <div class="text-center" style="flex: 1; text-align: center;">
+                        <h2 id="mistakeTestTitle" class="font-bold font-xl mb-2" style="margin: 0;">错题测试</h2>
+                        <span class="text-secondary" id="mistakeTestProgress" style="display: block;">本次测试：1/0 题</span>
+                    </div>
+                    <div style="width: 100px;"></div>
+                </div>
+            </div>
+
+            <!-- 随机抽查测试模式 -->
+            <div id="mistakeRandomTestMode" class="hidden">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <!-- 收藏按钮（右上角） -->
+                    <button id="mistakeRandomFavoriteBtn" onclick="toggleMistakeRandomFavorite()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 内容区域 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; padding-top: 80px;">
+                        <h3 id="mistakeRandomWord" class="font-bold" style="font-size: 36px; margin-bottom: 16px;"></h3>
+                        <p id="mistakeRandomPhonetic" class="text-secondary mb-6"></p>
+                        <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 24px;">
+                            <button onclick="playMistakeRandomPronunciation()" class="btn-simple" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                            <button onclick="showMistakeRandomAnswer()" class="btn-primary">显示答案</button>
+                        </div>
+                    </div>
+                    <!-- 答案区域 - 固定高度，居中显示 -->
+                    <div style="display: flex; justify-content: center; margin-bottom: 24px;">
+                        <div id="mistakeRandomAnswer" class="hidden" style="padding: 16px; background: #F5F5F5; border-radius: 8px; width: 100%; max-width: 400px; min-height: 80px; text-align: center;">
+                            <p id="mistakeRandomPartOfSpeech" class="text-secondary mb-2" style="font-size: 14px;"></p>
+                            <p id="mistakeRandomDefinition" class="font-bold mb-0" style="font-size: 18px;"></p>
+                        </div>
+                    </div>
+                    <!-- 按钮区域 -->
+                    <div style="margin-top: auto;">
+                        <div id="mistakeRandomActions" class="hidden" style="display: none; gap: 8px; justify-content: center;">
+                            <button onclick="prevMistakeRandomWord()" class="btn-simple">⬅️ 上一题</button>
+                            <button id="masteredBtn" onclick="markMistakeRandomWord(true)" class="btn-simple">✅ 已掌握</button>
+                            <button id="notMasteredBtn" onclick="markMistakeRandomWord(false)" class="btn-simple">❌ 未掌握</button>
+                            <button id="nextBtn" onclick="nextMistakeRandomWord()" class="btn-simple">➡️ 下一个</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 选择题测试模式 -->
+            <div id="mistakeChoiceTestMode">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <!-- 收藏按钮（右上角） -->
+                    <button id="mistakeChoiceFavoriteBtn" onclick="toggleMistakeChoiceFavorite()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 题目和选项区域 -->
+                    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <h3 id="mistakeChoiceWord" class="font-bold" style="font-size: 32px; margin-bottom: 10px;"></h3>
+                        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px;">
+                            <p id="mistakeChoicePartOfSpeech" class="text-secondary" style="margin: 0 8px 0 0; font-size: 14px;"></p>
+                            <p id="mistakeChoicePhonetic" class="text-secondary" style="margin: 0; font-size: 14px;"></p>
+                        </div>
+                        <button onclick="playMistakeChoicePronunciation()" class="btn-simple mb-4" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                        <div id="mistakeChoiceOptions" style="width: 100%; max-width: 450px; margin-bottom: 10px;"></div>
+                    </div>
+                    <!-- 答案区域 - 固定高度，始终占用空间 -->
+                    <div style="height: 90px;">
+                        <div id="mistakeChoiceFeedback" style="visibility: hidden; height: 90px; padding: 4px 0 12px 0; text-align: center;">
+                            <p id="mistakeChoiceFeedbackText" class="font-bold mb-1" style="font-size: 22px;"></p>
+                            <p id="mistakeChoiceCorrectAnswer" class="text-secondary mb-0"></p>
+                        </div>
+                    </div>
+                    <!-- 导航按钮 -->
+                    <div id="mistakeChoiceNavigation" style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center; margin-bottom: 30px;">
+                        <button onclick="prevMistakeChoiceQuestion()" class="btn-simple">⬅️ 上一题</button>
+                        <button onclick="nextMistakeChoiceQuestion()" class="btn-simple">➡️ 下一题</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 拼写题测试模式 -->
+            <div id="mistakeSpellingTestMode" class="hidden">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <!-- 收藏按钮（右上角） -->
+                    <button id="mistakeSpellingFavoriteBtn" onclick="toggleMistakeSpellingFavorite()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 内容区域 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 25px;">
+                        <!-- 定义和词性横向排列 -->
+                        <div style="display: flex; align-items: center; gap: 16px; margin-top: 30px; margin-bottom: 35px;">
+                            <p id="mistakeSpellingPartOfSpeech" class="text-secondary mb-0" style="font-size: 18px;"></p>
+                            <p id="mistakeSpellingDefinition" class="font-bold mb-0" style="font-size: 28px;"></p>
+                        </div>
+                        <div style="margin-bottom: 35px;">
+                            <button onclick="playMistakeSpellingPronunciation()" class="btn-simple" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                        </div>
+                        <input type="text" id="mistakeSpellingInput" class="input-simple" style="max-width: 300px; text-align: center; font-size: 24px; padding: 12px;" placeholder="输入单词拼写...">
+                    </div>
+                    <!-- 答案区域 - 固定高度，居中显示，占用固定空间 -->
+                    <div style="display: flex; justify-content: center; height: 120px;">
+                        <div id="mistakeSpellingResult" style="visibility: hidden; height: 120px; padding: 16px; background: #F5F5F5; border-radius: 8px; width: 100%; max-width: 400px; text-align: center;">
+                            <p id="mistakeSpellingFeedback" class="font-bold mb-2" style="font-size: 20px;"></p>
+                            <p id="mistakeSpellingCorrectAnswer" class="text-secondary mb-0" style="font-size: 16px;"></p>
+                        </div>
+                    </div>
+                    <!-- 额外间距，增加答案框和按钮之间的距离 -->
+                    <div style="height: 40px;"></div>
+                    <!-- 按钮区域 - 固定在底部 -->
+                    <div style="margin-top: 50px; margin-bottom: 50px;">
+                        <!-- 提交按钮 - 固定高度 -->
+                        <div style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="submitMistakeSpelling()" class="btn-primary">提交</button>
+                        </div>
+                        <!-- 导航按钮 - 固定高度 -->
+                        <div id="mistakeSpellingNavigation" style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="prevMistakeSpellingWord()" class="btn-simple">⬅️ 上一题</button>
+                            <button onclick="nextMistakeSpellingWord()" class="btn-simple">➡️ 下一题</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 听写题测试模式 -->
+            <div id="mistakeDictationTestMode" class="hidden">
+                <div class="border-box p-10 text-center" style="height: 620px; display: flex; flex-direction: column; position: relative;">
+                    <!-- 收藏按钮（右上角） -->
+                    <button id="mistakeDictationFavoriteBtn" onclick="toggleMistakeDictationFavorite()" class="star-favorite-btn" style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+                        <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <!-- 内容区域 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
+                        <div class="mb-6" style="margin-top: 40px;">
+                            <button onclick="playMistakeDictationPronunciation()" class="btn-simple" style="padding: 12px 24px; font-size: 16px;">🔊 播放发音</button>
+                        </div>
+                        <input type="text" id="mistakeDictationInput" class="input-simple" style="max-width: 300px; text-align: center; font-size: 24px; padding: 12px;" placeholder="输入单词拼写...">
+                    </div>
+                    <!-- 固定高度spacer，补偿听写题缺少的定义和词性文字，确保按键位置和拼写题完全一致 -->
+                    <div style="height: 50px;"></div>
+                    <!-- 答案区域 - 固定高度，居中显示，占用固定空间 -->
+                    <div style="display: flex; justify-content: center; height: 200px;">
+                        <div id="mistakeDictationResult" style="visibility: hidden; height: 200px; padding: 20px; background: #F5F5F5; border-radius: 8px; width: 100%; max-width: 400px; text-align: center;">
+                            <p id="mistakeDictationFeedback" class="font-bold mb-3" style="font-size: 18px;"></p>
+                            <p id="mistakeDictationCorrectAnswer" class="text-secondary mb-0" style="font-size: 16px;"></p>
+                        </div>
+                    </div>
+                    <!-- 额外间距，增加答案框和按钮之间的距离 -->
+                    <div style="height: 30px;"></div>
+                    <!-- 按钮区域 - 固定在底部 -->
+                    <div style="margin-top: 60px; margin-bottom: 40px;">
+                        <!-- 提交按钮 - 固定高度 -->
+                        <div style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="submitMistakeDictation()" class="btn-primary">提交</button>
+                        </div>
+                        <!-- 导航按钮 - 固定高度 -->
+                        <div id="mistakeDictationNavigation" style="height: 50px; display: flex; gap: 8px; justify-content: center; align-items: center;">
+                            <button onclick="prevMistakeDictationWord()" class="btn-simple">⬅️ 上一题</button>
+                            <button onclick="nextMistakeDictationWord()" class="btn-simple">➡️ 下一题</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 测试结果 -->
+            <div id="mistakeTestResult" class="hidden">
+                <div class="border-box p-8 text-center">
+                    <h3 class="font-bold mb-6" style="font-size: 28px;">测试完成！</h3>
+                    <div class="grid-3 mb-8">
+                        <div class="border-box p-4">
+                            <p class="font-bold result-stat-success" id="mistakeResultMastered">0</p>
+                            <p class="text-secondary">已掌握</p>
+                        </div>
+                        <div class="border-box p-4">
+                            <p class="font-bold result-stat-error" id="mistakeResultNotMastered">0</p>
+                            <p class="text-secondary">未掌握</p>
+                        </div>
+                        <div class="border-box p-4">
+                            <p class="font-bold result-stat-accuracy" id="mistakeResultAccuracy">0%</p>
+                            <p class="text-secondary">正确率</p>
+                        </div>
+                    </div>
+                    <p id="mistakeResultMessage" class="text-secondary mb-6"></p>
+                    <div id="mistakeResultActions" class="flex gap-4 justify-center">
+                        <button onclick="exitMistakeTest()" class="btn-simple">🗺️ 返回错题本</button>
+                        <button onclick="restartMistakeTest()" class="btn-simple">🔄 再学一遍</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cet4_essential_500_data.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        var mistakes = [];
+        var currentFilter = 'all';
+
+        // 分页相关
+        var currentPage = 1;
+        var pageSize = 10;
+        var totalPages = 1;
+
+        // 错题测试状态
+        var mistakeTestWords = [];
+        var mistakeTestCurrentIndex = 0;
+        var mistakeTestMode = 'choice';
+        var mistakeTestResults = {
+            mastered: 0,
+            notMastered: 0,
+            correct: 0,
+            total: 0
+        };
+
+        window.onload = function() {
+            loadMistakes();
+            loadDarkMode();
+        };
+
+        function loadMistakes() {
+            mistakes = Storage.getAllMistakes();
+            renderMistakes();
+        }
+
+        function renderMistakes() {
+            var filtered = [];
+            var i;
+
+            for (i = 0; i < mistakes.length; i++) {
+                if (currentFilter === 'all') {
+                    filtered.push(mistakes[i]);
+                } else if (currentFilter === 'cet4' && mistakes[i].vocabId.indexOf('cet4') === 0) {
+                    filtered.push(mistakes[i]);
+                } else if (currentFilter === 'cet6' && mistakes[i].vocabId.indexOf('cet6') === 0) {
+                    filtered.push(mistakes[i]);
+                }
+            }
+
+            document.getElementById('totalCount').textContent = filtered.length;
+
+            var listEl = document.getElementById('mistakesList');
+            var emptyEl = document.getElementById('emptyState');
+            var paginationEl = document.getElementById('pagination');
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '';
+                paginationEl.style.display = 'none';
+                emptyEl.style.display = 'block';
+                return;
+            }
+
+            emptyEl.style.display = 'none';
+
+            // 计算分页
+            totalPages = Math.ceil(filtered.length / pageSize);
+
+            // 确保当前页有效
+            if (currentPage > totalPages) {
+                currentPage = totalPages;
+            }
+            if (currentPage < 1) {
+                currentPage = 1;
+            }
+
+            // 获取当前页的数据
+            var start = (currentPage - 1) * pageSize;
+            var end = Math.min(start + pageSize, filtered.length);
+            var pageData = filtered.slice(start, end);
+
+            // 渲染当前页数据
+            var html = '';
+            for (i = 0; i < pageData.length; i++) {
+                var m = pageData[i];
+                html = html + '<div class="mistake-item">';
+                html = html + '<div class="flex justify-between items-start" style="margin-bottom: 8px;">';
+                html = html + '<div style="flex: 1;">';
+                html = html + '<div class="flex items-center gap-2" style="margin-bottom: 4px;">';
+                html = html + '<strong style="font-size: 18px;">' + m.word + '</strong>';
+                html = html + ' <span class="text-xs" style="background: #f0f0f0; padding: 2px 8px; border-radius: 4px;">' + m.vocabName + '</span>';
+                html = html + '</div>';
+                if (m.phonetic) {
+                    html = html + '<p style="color: #666; font-size: 14px; margin-bottom: 4px;">' + m.phonetic + '</p>';
+                }
+                html = html + '<p class="definition-text">';
+                if (m.partOfSpeech) {
+                    html = html + '<span style="color: #666; font-weight: 500;">' + m.partOfSpeech + '</span> ';
+                }
+                html = html + m.definition + '</p>';
+                html = html + '</div>';
+                html = html + '<div style="display: flex; align-items: center;">';
+                html = html + '<button onclick="markAsMastered(\'' + m.vocabId + '\', \'' + m.word + '\')" class="btn-simple" style="padding: 12px 24px;">✅ 掌握</button>';
+                html = html + '</div>';
+                html = html + '</div>';
+                html = html + '</div>';
+            }
+            listEl.innerHTML = html;
+
+            // 显示或隐藏分页组件
+            if (filtered.length > pageSize) {
+                paginationEl.style.display = 'flex';
+                renderPagination();
+            } else {
+                paginationEl.style.display = 'none';
+            }
+        }
+
+        function filterMistakes(filterType) {
+            currentFilter = filterType;
+            currentPage = 1; // 切换筛选时重置到第一页
+
+            document.getElementById('btn-all').className = 'btn-simple';
+            document.getElementById('btn-cet4').className = 'btn-simple';
+            document.getElementById('btn-cet6').className = 'btn-simple';
+            document.getElementById('btn-' + filterType).className = 'btn-simple active';
+
+            renderMistakes();
+        }
+
+        function goToPage(page) {
+            if (page < 1 || page > totalPages) {
+                return;
+            }
+            currentPage = page;
+            renderMistakes();
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPagination() {
+            // 更新页码按钮
+            var pageNumbersEl = document.getElementById('pageNumbers');
+            var html = '';
+
+            // 智能显示页码：最多显示5个页码按钮
+            var startPage = Math.max(1, currentPage - 2);
+            var endPage = Math.min(totalPages, startPage + 4);
+            startPage = Math.max(1, endPage - 4);
+
+            for (var i = startPage; i <= endPage; i++) {
+                html += '<button class="pagination-btn' + (i === currentPage ? ' active' : '') + '" onclick="goToPage(' + i + ')">' + i + '</button>';
+            }
+
+            pageNumbersEl.innerHTML = html;
+
+            // 更新导航按钮状态
+            document.getElementById('firstPageBtn').disabled = (currentPage === 1);
+            document.getElementById('prevPageBtn').disabled = (currentPage === 1);
+            document.getElementById('nextPageBtn').disabled = (currentPage === totalPages);
+            document.getElementById('lastPageBtn').disabled = (currentPage === totalPages);
+
+            // 更新分页信息
+            document.getElementById('paginationInfo').textContent = '第 ' + currentPage + ' / ' + totalPages + ' 页';
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+            document.getElementById('darkModeIcon').textContent = isDarkMode ? '☀️' : '🌙';
+        }
+
+        function loadDarkMode() {
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('darkModeIcon').textContent = '☀️';
+            }
+        }
+
+        function showHelp() {
+            document.getElementById('helpModal').classList.add('active');
+        }
+
+        function closeHelp() {
+            document.getElementById('helpModal').classList.remove('active');
+        }
+
+        function startMistakesTest() {
+            // 获取当前筛选的错题
+            var filtered = [];
+            var i;
+            for (i = 0; i < mistakes.length; i++) {
+                if (currentFilter === 'all') {
+                    filtered.push(mistakes[i]);
+                } else if (currentFilter === 'cet4' && mistakes[i].vocabId.indexOf('cet4') === 0) {
+                    filtered.push(mistakes[i]);
+                } else if (currentFilter === 'cet6' && mistakes[i].vocabId.indexOf('cet6') === 0) {
+                    filtered.push(mistakes[i]);
+                }
+            }
+
+            if (filtered.length === 0) {
+                showAlert('提示', '当前筛选没有错题，无法开始测试');
+                return;
+            }
+
+            // 打乱题目顺序（Fisher-Yates洗牌算法）
+            for (i = filtered.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = filtered[i];
+                filtered[i] = filtered[j];
+                filtered[j] = temp;
+            }
+
+            // 初始化测试状态
+            mistakeTestWords = filtered;
+            mistakeTestCurrentIndex = 0;
+            mistakeTestMode = 'choice';
+            mistakeTestResults = {
+                mastered: 0,
+                notMastered: 0,
+                correct: 0,
+                total: filtered.length
+            };
+
+            // 隐藏错题列表和返回首页按钮，显示测试界面
+            document.getElementById('backToHomeBtn').style.display = 'none';
+            document.getElementById('mistakesList').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('mistakeTestInterface').style.display = 'block';
+            document.getElementById('pagination').style.display = 'none';  // 隐藏分页控制
+
+            // ✅ 隐藏结果页面（避免显示旧的结果）
+            hideMistakeTestResult(); // 隐藏结果页面（同时清除内联样式）
+
+            // 隐藏标题和清空按钮
+            document.querySelector('h1').style.display = 'none';
+            document.getElementById('clearMistakesBtn').style.display = 'none';
+
+            // 隐藏统计和筛选区域
+            var borderBoxes = document.querySelectorAll('.border-box');
+            for (i = 0; i < borderBoxes.length; i++) {
+                if (borderBoxes[i].textContent.indexOf('错题统计') !== -1 ||
+                    borderBoxes[i].textContent.indexOf('筛选词库') !== -1) {
+                    borderBoxes[i].style.display = 'none';
+                }
+            }
+
+            // 默认选择题模式
+            switchMistakeTestMode('choice');
+        }
+
+        function exitMistakeTest() {
+            returnToMistakesList();
+        }
+
+        function showMistakeTestResult() {
+            console.log('showMistakeTestResult 被调用');
+
+            // 隐藏所有测试模式（使用classList）
+            document.getElementById('mistakeChoiceTestMode').classList.add('hidden');
+            document.getElementById('mistakeRandomTestMode').classList.add('hidden');
+            document.getElementById('mistakeDictationTestMode').classList.add('hidden');
+            document.getElementById('mistakeSpellingTestMode').classList.add('hidden');
+
+            // 显示测试结果 - 移除hidden类
+            const resultDiv = document.getElementById('mistakeTestResult');
+            resultDiv.classList.remove('hidden');
+            resultDiv.style.removeProperty('display'); // 移除可能存在的内联样式
+
+            // 更新统计数据
+            document.getElementById('mistakeResultMastered').textContent = mistakeTestResults.mastered;
+            document.getElementById('mistakeResultNotMastered').textContent = mistakeTestResults.notMastered;
+
+            // 计算正确率
+            var accuracy = 0;
+            if (mistakeTestResults.total > 0) {
+                accuracy = Math.round((mistakeTestResults.mastered / mistakeTestResults.total) * 100);
+            }
+            document.getElementById('mistakeResultAccuracy').textContent = accuracy + '%';
+
+            // 显示提示信息
+            var message = '';
+            if (mistakeTestResults.mastered === mistakeTestResults.total) {
+                message = '🎉 太棒了！全部掌握！';
+            } else if (accuracy >= 80) {
+                message = '👍 很好！继续加油！';
+            } else if (accuracy >= 60) {
+                message = '💪 还需要多练习哦！';
+            } else {
+                message = '📚 建议重新学习这些单词';
+            }
+            document.getElementById('mistakeResultMessage').textContent = message;
+        }
+
+        function restartMistakeTest() {
+            console.log('🔄 restartMistakeTest 被调用');
+
+            // 重置测试状态
+            mistakeTestCurrentIndex = 0;
+            mistakeTestMode = 'choice'; // 设置为初始模式
+            mistakeTestResults = {
+                mastered: 0,
+                notMastered: 0,
+                correct: 0,
+                total: mistakeTestWords.length
+            };
+
+            // 隐藏测试结果
+            hideMistakeTestResult(); // 隐藏结果页面（同时清除内联样式）
+
+            // 更新标题
+            document.getElementById('mistakeTestTitle').textContent = '错题本 - 选择题测试';
+
+            // 更新导航按钮状态
+            var modeNames = {
+                'random': '随机抽查',
+                'choice': '选择题测试',
+                'spelling': '拼写题测试',
+                'dictation': '听写题测试'
+            };
+            document.getElementById('mistakeTestTitle').textContent = '错题本 - ' + modeNames['choice'];
+
+            // 更新导航按钮
+            document.getElementById('navRandom').classList.remove('active');
+            document.getElementById('navChoice').classList.remove('active');
+            document.getElementById('navSpelling').classList.remove('active');
+            document.getElementById('navDictation').classList.remove('active');
+            document.getElementById('navChoice').classList.add('active');
+
+            // 更新进度显示
+            updateMistakeTestProgress();
+
+            // 直接显示第一题（选择题）
+            if (mistakeTestWords.length > 0) {
+                document.getElementById('mistakeChoiceTestMode').classList.remove('hidden');
+                showMistakeChoiceQuestion();
+            } else {
+                alert('错题本为空，无法测试');
+                exitMistakeTest();
+            }
+        }
+
+        function returnToMistakesList() {
+            // 隐藏测试界面
+            document.getElementById('mistakeTestInterface').style.display = 'none';
+
+            // 显示错题列表相关元素
+            document.getElementById('backToHomeBtn').style.display = 'block';
+            document.getElementById('mistakesList').style.display = 'block';
+            document.querySelector('h1').style.display = 'block';
+            document.getElementById('clearMistakesBtn').style.display = 'block';
+
+            // 显示统计和筛选区域
+            var borderBoxes = document.querySelectorAll('.border-box');
+            for (var i = 0; i < borderBoxes.length; i++) {
+                if (borderBoxes[i].textContent.indexOf('错题统计') !== -1 ||
+                    borderBoxes[i].textContent.indexOf('按词库筛选') !== -1) {
+                    borderBoxes[i].style.display = 'block';
+                }
+            }
+
+            // 重新加载错题列表
+            loadMistakes();
+        }
+
+        // 隐藏结果页面的辅助函数（清除内联样式和class）
+        function hideMistakeTestResult() {
+            const resultDiv = document.getElementById('mistakeTestResult');
+            if (resultDiv) {
+                resultDiv.classList.add('hidden');
+                resultDiv.style.removeProperty('display'); // 清除可能存在的内联样式
+            }
+        }
+
+        function switchMistakeTestMode(mode) {
+            console.log('switchMistakeTestMode(' + mode + ') 被调用');
+
+            // ✅ 先检查结果页面是否当前正在显示（最直接的判断）
+            var resultDiv = document.getElementById('mistakeTestResult');
+            var isResultPageVisible = resultDiv && !resultDiv.classList.contains('hidden');
+            console.log('结果页面是否可见: ' + isResultPageVisible);
+
+            // 检查测试是否已完成（超出题目范围）
+            var isTestCompleted = mistakeTestCurrentIndex >= mistakeTestWords.length;
+            console.log('mistakeTestCurrentIndex=' + mistakeTestCurrentIndex + ', mistakeTestWords.length=' + mistakeTestWords.length + ', isTestCompleted=' + isTestCompleted);
+
+            // 如果结果页面正在显示，或测试已完成，保持结果页面，只更新标题和导航
+            if (isResultPageVisible || isTestCompleted) {
+                console.log('✅ 测试已完成或结果页面正在显示，保持结果页面');
+
+                // 更新导航按钮状态
+                document.getElementById('navRandom').classList.remove('active');
+                document.getElementById('navChoice').classList.remove('active');
+                document.getElementById('navSpelling').classList.remove('active');
+                document.getElementById('navDictation').classList.remove('active');
+                document.getElementById('nav' + mode.charAt(0).toUpperCase() + mode.slice(1)).classList.add('active');
+
+                // 更新标题
+                var modeNames = {
+                    'random': '随机抽查',
+                    'choice': '选择题测试',
+                    'spelling': '拼写题测试',
+                    'dictation': '听写题测试'
+                };
+                document.getElementById('mistakeTestTitle').textContent = '错题本 - ' + modeNames[mode];
+
+                showMistakeTestResult();
+                return;
+            }
+
+            // 测试未完成，正常切换模式
+            console.log('⏳ 测试未完成，切换模式');
+
+            // 使用classList隐藏所有测试模式
+            document.getElementById('mistakeRandomTestMode').classList.add('hidden');
+            document.getElementById('mistakeChoiceTestMode').classList.add('hidden');
+            document.getElementById('mistakeSpellingTestMode').classList.add('hidden');
+            document.getElementById('mistakeDictationTestMode').classList.add('hidden');
+            hideMistakeTestResult(); // 隐藏结果页面（同时清除内联样式）
+
+            mistakeTestMode = mode;
+
+            // 更新导航按钮状态
+            document.getElementById('navRandom').classList.remove('active');
+            document.getElementById('navChoice').classList.remove('active');
+            document.getElementById('navSpelling').classList.remove('active');
+            document.getElementById('navDictation').classList.remove('active');
+            document.getElementById('nav' + mode.charAt(0).toUpperCase() + mode.slice(1)).classList.add('active');
+
+            // 更新标题
+            var modeNames = {
+                'random': '随机抽查',
+                'choice': '选择题测试',
+                'spelling': '拼写题测试',
+                'dictation': '听写题测试'
+            };
+            document.getElementById('mistakeTestTitle').textContent = '错题本 - ' + modeNames[mode];
+
+            // 显示对应测试模式
+            console.log('显示测试模式: ' + mode);
+            if (mode === 'random') {
+                document.getElementById('mistakeRandomTestMode').classList.remove('hidden');
+                showMistakeRandomWord();
+            } else if (mode === 'choice') {
+                document.getElementById('mistakeChoiceTestMode').classList.remove('hidden');
+                showMistakeChoiceQuestion();
+            } else if (mode === 'spelling') {
+                document.getElementById('mistakeSpellingTestMode').classList.remove('hidden');
+                showMistakeSpellingWord();
+            } else if (mode === 'dictation') {
+                document.getElementById('mistakeDictationTestMode').classList.remove('hidden');
+                showMistakeDictationWord();
+            }
+            console.log('switchMistakeTestMode 完成');
+        }
+
+        function updateMistakeTestProgress() {
+            var progress = (mistakeTestCurrentIndex + 1) + '/' + mistakeTestWords.length;
+            document.getElementById('mistakeTestProgress').textContent = '本次测试：' + progress + ' 题';
+        }
+
+        // 选择题测试
+        function showMistakeChoiceQuestion() {
+            if (mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                showMistakeTestResult();
+                return;
+            }
+
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            document.getElementById('mistakeChoiceWord').textContent = word.word;
+            document.getElementById('mistakeChoicePhonetic').textContent = word.phonetic || '';
+            document.getElementById('mistakeChoicePartOfSpeech').textContent = word.partOfSpeech || '';
+
+            // 更新收藏按钮状态
+            updateMistakeFavoriteButton('mistakeChoiceFavoriteBtn', word.word);
+
+            // 生成选项
+            var options = generateMistakeChoiceOptions(word);
+            var optionsHtml = '';
+            for (var i = 0; i < options.length; i++) {
+                optionsHtml += '<button onclick="selectMistakeChoiceOption(' + i + ', \'' + word.definition.replace(/'/g, "\\'") + '\', \'' + word.word.replace(/'/g, "\\'") + '\')" class="option-btn">' + options[i] + '</button>';
+            }
+            document.getElementById('mistakeChoiceOptions').innerHTML = optionsHtml;
+
+            // 隐藏反馈
+            document.getElementById('mistakeChoiceFeedback').style.visibility = 'hidden';
+
+            // ✅ 更新"下一题"按钮文本（最后一题显示"✅ 完成测试"）
+            var choiceButtons = document.querySelectorAll('#mistakeChoiceNavigation button');
+            for (var i = 0; i < choiceButtons.length; i++) {
+                // 第二个按钮（i=1）是"下一题"按钮，直接更新它
+                if (i === 1) {
+                    if (mistakeTestCurrentIndex >= mistakeTestWords.length - 1) {
+                        choiceButtons[i].textContent = '✅ 完成测试';
+                        choiceButtons[i].onclick = showMistakeTestResult;
+                    } else {
+                        choiceButtons[i].textContent = '➡️ 下一个';
+                        choiceButtons[i].onclick = nextMistakeChoiceQuestion;
+                    }
+                }
+            }
+
+            updateMistakeTestProgress();
+        }
+
+        // 选择题选项点击
+        function selectMistakeChoiceOption(selectedIndex, correctDefinition, word) {
+            var optionsContainer = document.getElementById('mistakeChoiceOptions');
+            var optionButtons = optionsContainer.querySelectorAll('.option-btn');
+            var selectedButton = optionButtons[selectedIndex];
+            var selectedOption = selectedButton.textContent;
+
+            var isCorrect = selectedOption === correctDefinition;
+
+            // 禁用所有按钮，防止修改答案
+            optionButtons.forEach(function(btn) {
+                btn.disabled = true;
+                btn.style.cursor = 'not-allowed';
+            });
+
+            // 标记选中的按钮
+            if (isCorrect) {
+                selectedButton.classList.add('correct');
+                mistakeTestResults.correct++;
+                mistakeTestResults.mastered++;
+
+                // 答对后从错题本移除
+                var vocabId = null;
+                for (var id in vocabularies) {
+                    if (vocabularies[id].words.some(function(w) { return w.word === word; })) {
+                        vocabId = id;
+                        break;
+                    }
+                }
+                if (vocabId) {
+                    Storage.markMistakeAsMastered(vocabId, word);
+                }
+            } else {
+                selectedButton.classList.add('wrong');
+                // 显示正确答案
+                optionButtons.forEach(function(btn) {
+                    if (btn.textContent === correctDefinition) {
+                        btn.classList.add('correct');
+                    }
+                });
+                mistakeTestResults.notMastered++;
+            }
+
+            // 显示反馈
+            var feedback = document.getElementById('mistakeChoiceFeedback');
+            feedback.style.visibility = 'visible';
+            document.getElementById('mistakeChoiceFeedbackText').textContent = isCorrect ? '✅ 正确！' : '❌ 错误';
+            document.getElementById('mistakeChoiceFeedbackText').className = isCorrect ? 'choice-feedback-correct' : 'choice-feedback-wrong';
+
+            // 显示正确答案
+            var correctAnswerElem = document.getElementById('mistakeChoiceCorrectAnswer');
+            if (isCorrect) {
+                correctAnswerElem.textContent = '';
+            } else {
+                correctAnswerElem.textContent = '正确答案：' + correctDefinition;
+            }
+        }
+
+        function generateMistakeChoiceOptions(correctWord) {
+            var options = [correctWord.definition];
+            var allDefinitions = [];
+
+            // 收集所有其他错题的定义
+            for (var i = 0; i < mistakeTestWords.length; i++) {
+                if (mistakeTestWords[i].word !== correctWord.word) {
+                    allDefinitions.push(mistakeTestWords[i].definition);
+                }
+            }
+
+            // 随机选择3个干扰项
+            while (options.length < 4 && allDefinitions.length > 0) {
+                var randomIndex = Math.floor(Math.random() * allDefinitions.length);
+                var option = allDefinitions.splice(randomIndex, 1)[0];
+                if (!options.includes(option)) {
+                    options.push(option);
+                }
+            }
+
+            // 如果干扰项不够，从词库中补充
+            if (options.length < 4) {
+                var vocabId = correctWord.vocabId;
+                var vocab = vocabularies[vocabId];
+                if (vocab && vocab.words) {
+                    for (var i = 0; i < vocab.words.length && options.length < 4; i++) {
+                        var def = vocab.words[i].definition;
+                        if (!options.includes(def)) {
+                            options.push(def);
+                        }
+                    }
+                }
+            }
+
+            // 打乱选项顺序
+            for (var i = options.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = options[i];
+                options[i] = options[j];
+                options[j] = temp;
+            }
+
+            return options;
+        }
+
+        function nextMistakeChoiceQuestion() {
+            mistakeTestCurrentIndex++;
+            if (mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                showMistakeTestResult();
+            } else {
+                showMistakeChoiceQuestion();
+            }
+        }
+
+        function prevMistakeChoiceQuestion() {
+            if (mistakeTestCurrentIndex > 0) {
+                mistakeTestCurrentIndex--;
+                showMistakeChoiceQuestion();
+            }
+        }
+
+        function playMistakeChoicePronunciation() {
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            if ('speechSynthesis' in window) {
+                var utterance = new SpeechSynthesisUtterance(word.word);
+                utterance.lang = 'en-US';
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // 拼写题测试
+        function showMistakeSpellingWord() {
+            if (mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                showMistakeTestResult();
+                return;
+            }
+
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            document.getElementById('mistakeSpellingDefinition').textContent = word.definition;
+            document.getElementById('mistakeSpellingPartOfSpeech').textContent = word.partOfSpeech || '';
+            document.getElementById('mistakeSpellingInput').value = '';
+            document.getElementById('mistakeSpellingInput').disabled = false;
+            document.getElementById('mistakeSpellingResult').style.visibility = 'hidden';
+            document.getElementById('mistakeSpellingFeedback').textContent = '';
+            document.getElementById('mistakeSpellingCorrectAnswer').textContent = '';
+
+            // 更新收藏按钮状态
+            updateMistakeFavoriteButton('mistakeSpellingFavoriteBtn', word.word);
+
+            // ✅ 更新"下一题"按钮文本（最后一题显示"✅ 完成测试"）
+            var spellingButtons = document.querySelectorAll('#mistakeSpellingNavigation button');
+            for (var i = 0; i < spellingButtons.length; i++) {
+                // 第二个按钮（i=1）是"下一题"按钮，直接更新它
+                if (i === 1) {
+                    if (mistakeTestCurrentIndex >= mistakeTestWords.length - 1) {
+                        spellingButtons[i].textContent = '✅ 完成测试';
+                        spellingButtons[i].onclick = showMistakeTestResult;
+                    } else {
+                        spellingButtons[i].textContent = '➡️ 下一个';
+                        spellingButtons[i].onclick = nextMistakeSpellingWord;
+                    }
+                }
+            }
+
+            updateMistakeTestProgress();
+        }
+
+        function submitMistakeSpelling() {
+            var input = document.getElementById('mistakeSpellingInput').value.trim().toLowerCase();
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            var correct = word.word.toLowerCase();
+
+            var feedback = document.getElementById('mistakeSpellingResult');
+            var feedbackText = document.getElementById('mistakeSpellingFeedback');
+            var correctAnswer = document.getElementById('mistakeSpellingCorrectAnswer');
+
+            feedback.style.visibility = 'visible';
+
+            if (input === correct) {
+                feedbackText.textContent = '✅ 正确！';
+                feedbackText.style.color = '#4CAF50';
+                correctAnswer.textContent = '';
+                mistakeTestResults.correct++;
+                mistakeTestResults.mastered++;
+
+                // 答对后从错题本移除
+                Storage.markMistakeAsMastered(word.vocabId, word.word);
+            } else {
+                feedbackText.textContent = '❌ 错误';
+                feedbackText.style.color = '#999999';
+                correctAnswer.textContent = '正确答案：' + word.word;
+                mistakeTestResults.notMastered++;
+            }
+        }
+
+        function nextMistakeSpellingWord() {
+            mistakeTestCurrentIndex++;
+            if (mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                showMistakeTestResult();
+            } else {
+                showMistakeSpellingWord();
+            }
+        }
+
+        function prevMistakeSpellingWord() {
+            if (mistakeTestCurrentIndex > 0) {
+                mistakeTestCurrentIndex--;
+                showMistakeSpellingWord();
+            }
+        }
+
+        // 听写题测试
+        function showMistakeDictationWord() {
+            if (mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                showMistakeTestResult();
+                return;
+            }
+
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            document.getElementById('mistakeDictationInput').value = '';
+            document.getElementById('mistakeDictationInput').disabled = false;
+            document.getElementById('mistakeDictationResult').style.visibility = 'hidden';
+            document.getElementById('mistakeDictationFeedback').textContent = '';
+            document.getElementById('mistakeDictationCorrectAnswer').textContent = '';
+
+            // 更新收藏按钮状态
+            updateMistakeFavoriteButton('mistakeDictationFavoriteBtn', word.word);
+
+            // ✅ 更新"下一题"按钮文字（最后一题显示"✅ 完成测试"）
+            var dictationButtons = document.querySelectorAll('#mistakeDictationNavigation button');
+            for (var i = 0; i < dictationButtons.length; i++) {
+                // 第二个按钮（i=1）是"下一题"按钮，直接更新它
+                if (i === 1) {
+                    if (mistakeTestCurrentIndex >= mistakeTestWords.length - 1) {
+                        dictationButtons[i].textContent = '✅ 完成测试';
+                        dictationButtons[i].onclick = showMistakeTestResult;
+                    } else {
+                        dictationButtons[i].textContent = '➡️ 下一个';
+                        dictationButtons[i].onclick = nextMistakeDictationWord;
+                    }
+                }
+            }
+
+            updateMistakeTestProgress();
+        }
+
+        function playMistakeDictationPronunciation() {
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            if ('speechSynthesis' in window) {
+                var utterance = new SpeechSynthesisUtterance(word.word);
+                utterance.lang = 'en-US';
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function playMistakeSpellingPronunciation() {
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            if ('speechSynthesis' in window) {
+                var utterance = new SpeechSynthesisUtterance(word.word);
+                utterance.lang = 'en-US';
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function submitMistakeDictation() {
+            var input = document.getElementById('mistakeDictationInput').value.trim().toLowerCase();
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            var correct = word.word.toLowerCase();
+
+            var feedback = document.getElementById('mistakeDictationResult');
+            var feedbackText = document.getElementById('mistakeDictationFeedback');
+            var correctAnswer = document.getElementById('mistakeDictationCorrectAnswer');
+
+            feedback.style.visibility = 'visible';
+
+            if (input === correct) {
+                feedbackText.textContent = '✅ 正确！';
+                feedbackText.style.color = '#4CAF50';
+                correctAnswer.textContent = '';
+                mistakeTestResults.correct++;
+                mistakeTestResults.mastered++;
+
+                // 答对后从错题本移除
+                Storage.markMistakeAsMastered(word.vocabId, word.word);
+            } else {
+                feedbackText.textContent = '❌ 错误';
+                feedbackText.style.color = '#999999';
+                correctAnswer.innerHTML = `
+                    <p style="font-size: 20px; font-weight: bold; margin: 12px 0 10px 0;">${word.word}</p>
+                    <p style="font-size: 13px; color: #666; margin: 10px 0;">${word.phonetic || ''}</p>
+                    <p style="font-size: 14px; color: #666; margin: 10px 0;">${word.definition || ''}</p>
+                `;
+                mistakeTestResults.notMastered++;
+            }
+        }
+
+        function nextMistakeDictationWord() {
+            mistakeTestCurrentIndex++;
+            if (mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                showMistakeTestResult();
+            } else {
+                showMistakeDictationWord();
+            }
+        }
+
+        function prevMistakeDictationWord() {
+            if (mistakeTestCurrentIndex > 0) {
+                mistakeTestCurrentIndex--;
+                showMistakeDictationWord();
+            }
+        }
+        function showMistakeRandomWord() {
+            if (mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                showMistakeTestResult();
+                return;
+            }
+
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            document.getElementById('mistakeRandomWord').textContent = word.word;
+            document.getElementById('mistakeRandomPhonetic').textContent = word.phonetic || '';
+
+            // 隐藏答案区域 - 使用setProperty覆盖内联样式
+            var answerDiv = document.getElementById('mistakeRandomAnswer');
+            if (answerDiv) {
+                answerDiv.style.setProperty('display', 'none', 'important');
+            }
+
+            // 更新收藏按钮状态
+            updateMistakeFavoriteButton('mistakeRandomFavoriteBtn', word.word);
+
+            // 按钮始终可见
+            var actionsDiv = document.getElementById('mistakeRandomActions');
+            if (actionsDiv) {
+                actionsDiv.style.setProperty('display', 'flex', 'important');
+            }
+
+            // 重置按钮样式
+            var masteredBtn = document.getElementById('masteredBtn');
+            var notMasteredBtn = document.getElementById('notMasteredBtn');
+            masteredBtn.style = '';
+            masteredBtn.classList.remove('random-btn-selected');
+            notMasteredBtn.style = '';
+            notMasteredBtn.classList.remove('random-btn-selected');
+
+            // ✅ 更新"下一个"按钮文字（最后一题显示"✅ 完成测试"）
+            var nextBtn = document.getElementById('nextBtn');
+            if (nextBtn) {
+                if (mistakeTestCurrentIndex >= mistakeTestWords.length - 1) {
+                    // 最后一题：改为"✅ 完成测试"
+                    nextBtn.textContent = '✅ 完成测试';
+                    // 修改点击事件为显示测试结果
+                    nextBtn.onclick = showMistakeTestResult;
+                } else {
+                    // 不是最后一题：显示"➡️ 下一个"
+                    nextBtn.textContent = '➡️ 下一个';
+                    nextBtn.onclick = nextMistakeRandomWord;
+                }
+            }
+
+            updateMistakeTestProgress();
+        }
+
+        function playMistakeRandomPronunciation() {
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            if ('speechSynthesis' in window) {
+                var utterance = new SpeechSynthesisUtterance(word.word);
+                utterance.lang = 'en-US';
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function showMistakeRandomAnswer() {
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            document.getElementById('mistakeRandomPartOfSpeech').textContent = word.partOfSpeech || '';
+            document.getElementById('mistakeRandomDefinition').textContent = word.definition;
+
+            // 修复：用内联样式覆盖.hidden类
+            var answerDiv = document.getElementById('mistakeRandomAnswer');
+            if (answerDiv) {
+                answerDiv.style.setProperty('display', 'block', 'important');
+            }
+        }
+
+        function markMistakeRandomWord(mastered) {
+            var word = mistakeTestWords[mistakeTestCurrentIndex];
+            var masteredBtn = document.getElementById('masteredBtn');
+            var notMasteredBtn = document.getElementById('notMasteredBtn');
+
+            // 切换按钮样式
+            if (masteredBtn && notMasteredBtn) {
+                masteredBtn.style = '';
+                notMasteredBtn.style = '';
+
+                if (mastered) {
+                    masteredBtn.classList.add('random-btn-selected');
+                    notMasteredBtn.classList.remove('random-btn-selected');
+                } else {
+                    notMasteredBtn.classList.add('random-btn-selected');
+                    masteredBtn.classList.remove('random-btn-selected');
+                }
+            }
+
+            if (mastered) {
+                // 答对后从错题本移除
+                Storage.markMistakeAsMastered(word.vocabId, word.word);
+                mistakeTestResults.mastered++;
+                mistakeTestResults.correct++;
+            } else {
+                mistakeTestResults.notMastered++;
+            }
+
+            // 不自动跳转，让用户手动点击"下一个"按钮
+        }
+
+        function nextMistakeRandomWord() {
+            // 检查是否已经在最后一题
+            if (mistakeTestCurrentIndex >= mistakeTestWords.length - 1) {
+                // 已经是最后一题，显示测试结果
+                showMistakeTestResult();
+                return;
+            }
+
+            // 不是最后一题，正常跳转
+            mistakeTestCurrentIndex++;
+            showMistakeRandomWord();
+        }
+
+        function prevMistakeRandomWord() {
+            if (mistakeTestCurrentIndex > 0) {
+                mistakeTestCurrentIndex--;
+                showMistakeRandomWord();
+            }
+        }
+
+        function markAsMastered(vocabId, word) {
+            showModal(
+                '标记为已掌握',
+                '确定要将 "<strong>' + word + '</strong>" 标记为已掌握吗？',
+                function() {
+                    try {
+                        Storage.markMistakeAsMastered(vocabId, word);
+                        closeModal();
+                        loadMistakes();
+                    } catch (e) {
+                        closeModal();
+                        showModal('错误', '标记失败：' + e.message, null, false);
+                    }
+                },
+                true
+            );
+        }
+
+        function clearAllMistakes() {
+            var filtered = [];
+            var i;
+            for (i = 0; i < mistakes.length; i++) {
+                if (currentFilter === 'all') {
+                    filtered.push(mistakes[i]);
+                } else if (currentFilter === 'cet4' && mistakes[i].vocabId.indexOf('cet4') === 0) {
+                    filtered.push(mistakes[i]);
+                } else if (currentFilter === 'cet6' && mistakes[i].vocabId.indexOf('cet6') === 0) {
+                    filtered.push(mistakes[i]);
+                }
+            }
+
+            if (filtered.length === 0) {
+                showModal('提示', '当前筛选没有错题可以清空', null, false);
+                return;
+            }
+
+            showModal(
+                '清空错题本',
+                '确定要清空当前筛选的 ' + filtered.length + ' 道错题吗？<br><br>此操作不可恢复！',
+                function() {
+                    try {
+                        for (var i = 0; i < filtered.length; i++) {
+                            Storage.removeMistake(filtered[i].vocabId, filtered[i].word);
+                        }
+                        closeModal();
+                        showModal('完成', '✅ 已清空 ' + filtered.length + ' 道错题', null, false);
+                        loadMistakes();
+                    } catch (e) {
+                        closeModal();
+                        showModal('错误', '清空失败：' + e.message, null, false);
+                    }
+                },
+                true
+            );
+        }
+
+        // 自定义确认框
+        function showModal(title, message, onConfirm, showConfirmBtn) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').innerHTML = message;
+            document.getElementById('confirmModal').classList.add('active');
+
+            var confirmBtn = document.getElementById('modalConfirmBtn');
+            if (showConfirmBtn) {
+                confirmBtn.style.display = 'block';
+                confirmBtn.onclick = onConfirm;
+            } else {
+                confirmBtn.style.display = 'none';
+            }
+
+            // 点击背景关闭（仅在没有确认按钮时）
+            document.getElementById('confirmModal').onclick = function(e) {
+                if (e.target === document.getElementById('confirmModal') && !showConfirmBtn) {
+                    closeModal();
+                }
+            };
+        }
+
+        function closeModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+        }
+
+        // ==================== 键盘快捷键支持 ====================
+        document.addEventListener('keydown', function(event) {
+            // 只在测试界面生效
+            const testInterface = document.getElementById('mistakeTestInterface');
+            if (!testInterface || testInterface.style.display === 'none') {
+                return;
+            }
+
+            // 如果在输入框中，不响应左右箭头（除了Enter）
+            const activeElement = document.activeElement;
+            const isInputFocused = activeElement && (
+                activeElement.tagName === 'INPUT' ||
+                activeElement.tagName === 'TEXTAREA'
+            );
+
+            // 左箭头键 - 上一题
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                if (mistakeTestMode === 'random') {
+                    prevMistakeRandomWord();
+                } else if (mistakeTestMode === 'choice') {
+                    prevMistakeChoiceQuestion();
+                } else if (mistakeTestMode === 'spelling') {
+                    prevMistakeSpellingWord();
+                } else if (mistakeTestMode === 'dictation') {
+                    prevMistakeDictationWord();
+                }
+            }
+
+            // 右箭头键 - 下一题或显示结果
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                // 检查是否是最后一题
+                if (mistakeTestCurrentIndex >= mistakeTestWords.length - 1) {
+                    // 最后一题：显示测试结果
+                    showMistakeTestResult();
+                } else {
+                    // 不是最后一题：下一题
+                    if (mistakeTestMode === 'random') {
+                        nextMistakeRandomWord();
+                    } else if (mistakeTestMode === 'choice') {
+                        nextMistakeChoiceQuestion();
+                    } else if (mistakeTestMode === 'spelling') {
+                        if (!isInputFocused) {
+                            nextMistakeSpellingWord();
+                        }
+                    } else if (mistakeTestMode === 'dictation') {
+                        if (!isInputFocused) {
+                            nextMistakeDictationWord();
+                        }
+                    }
+                }
+            }
+
+            // Enter键 - 在输入框中提交答案
+            if (event.key === 'Enter' && isInputFocused) {
+                if (mistakeTestMode === 'spelling') {
+                    submitMistakeSpelling();
+                } else if (mistakeTestMode === 'dictation') {
+                    submitMistakeDictation();
+                }
+            }
+        });
+
+        // 显示自定义提示框
+        function showAlert(title, message) {
+            const alertModal = document.getElementById('alertModal');
+            if (!alertModal) {
+                // 如果不存在，创建一个
+                const modalHTML = `
+                    <div id="alertModal" class="modal-overlay" style="display: none;">
+                        <div class="modal-content">
+                            <h3 id="alertTitle" class="modal-title">${title}</h3>
+                            <p id="alertMessage" class="modal-message" style="white-space: pre-line;">${message}</p>
+                            <div class="modal-buttons">
+                                <button onclick="closeAlertModal()" class="modal-btn" style="background: #000; color: #fff;">确定</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+            } else {
+                document.getElementById('alertTitle').textContent = title;
+                document.getElementById('alertMessage').textContent = message;
+            }
+            document.getElementById('alertModal').style.display = 'flex';
+        }
+
+        // 关闭自定义提示框
+        function closeAlertModal() {
+            const alertModal = document.getElementById('alertModal');
+            if (alertModal) {
+                alertModal.style.display = 'none';
+            }
+        }
+
+        // ==================== 错题本收藏功能 ====================
+        // 获取当前词库ID
+        function getCurrentVocabId() {
+            if (mistakeTestWords.length > 0 && mistakeTestWords[mistakeTestCurrentIndex]) {
+                return mistakeTestWords[mistakeTestCurrentIndex].vocabId;
+            }
+            return 'cet4_essential_500'; // 默认词库
+        }
+
+        // 更新收藏按钮状态
+        function updateMistakeFavoriteButton(buttonId, word) {
+            const btn = document.getElementById(buttonId);
+            if (!btn) return;
+
+            const vocabId = getCurrentVocabId();
+            const isFavorited = Storage.isFavorited(vocabId, word);
+
+            if (isFavorited) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        }
+
+        // 随机抽查模式切换收藏
+        function toggleMistakeRandomFavorite() {
+            if (!mistakeTestWords || mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                return;
+            }
+
+            const word = mistakeTestWords[mistakeTestCurrentIndex].word;
+            const vocabId = getCurrentVocabId();
+
+            if (Storage.isFavorited(vocabId, word)) {
+                Storage.removeFavorite(vocabId, word);
+                console.log('取消收藏:', word);
+            } else {
+                Storage.addFavorite(vocabId, word);
+                console.log('添加收藏:', word);
+            }
+
+            updateMistakeFavoriteButton('mistakeRandomFavoriteBtn', word);
+        }
+
+        // 选择题模式切换收藏
+        function toggleMistakeChoiceFavorite() {
+            if (!mistakeTestWords || mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                return;
+            }
+
+            const word = mistakeTestWords[mistakeTestCurrentIndex].word;
+            const vocabId = getCurrentVocabId();
+
+            if (Storage.isFavorited(vocabId, word)) {
+                Storage.removeFavorite(vocabId, word);
+                console.log('取消收藏:', word);
+            } else {
+                Storage.addFavorite(vocabId, word);
+                console.log('添加收藏:', word);
+            }
+
+            updateMistakeFavoriteButton('mistakeChoiceFavoriteBtn', word);
+        }
+
+        // 听写模式切换收藏
+        function toggleMistakeDictationFavorite() {
+            if (!mistakeTestWords || mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                return;
+            }
+
+            const word = mistakeTestWords[mistakeTestCurrentIndex].word;
+            const vocabId = getCurrentVocabId();
+
+            if (Storage.isFavorited(vocabId, word)) {
+                Storage.removeFavorite(vocabId, word);
+                console.log('取消收藏:', word);
+            } else {
+                Storage.addFavorite(vocabId, word);
+                console.log('添加收藏:', word);
+            }
+
+            updateMistakeFavoriteButton('mistakeDictationFavoriteBtn', word);
+        }
+
+        // 拼写模式切换收藏
+        function toggleMistakeSpellingFavorite() {
+            if (!mistakeTestWords || mistakeTestCurrentIndex >= mistakeTestWords.length) {
+                return;
+            }
+
+            const word = mistakeTestWords[mistakeTestCurrentIndex].word;
+            const vocabId = getCurrentVocabId();
+
+            if (Storage.isFavorited(vocabId, word)) {
+                Storage.removeFavorite(vocabId, word);
+                console.log('取消收藏:', word);
+            } else {
+                Storage.addFavorite(vocabId, word);
+                console.log('添加收藏:', word);
+            }
+
+            updateMistakeFavoriteButton('mistakeSpellingFavoriteBtn', word);
+        }
+    </script>
+
+    <!-- 帮助模态框 -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold font-xl">错题本使用说明</h2>
+                <button onclick="closeHelp()" class="btn-simple p-2">×</button>
+            </div>
+            <div class="text-secondary" style="line-height: 1.8;">
+                <p class="mb-4"><strong class="text-primary">1. 自动记录</strong><br>在词库测试中做错的题目会自动记录到这里</p>
+                <p class="mb-4"><strong class="text-primary">2. 筛选功能</strong><br>可按四级/六级筛选错题</p>
+                <p class="mb-4"><strong class="text-primary">3. 开始测试</strong><br>点击顶部测试按钮，测试当前筛选的错题</p>
+                <p class="mb-4"><strong class="text-primary">4. 已掌握</strong><br>标记为已掌握后将从错题本移除</p>
+                <p><strong class="text-primary">5. 夜间模式</strong><br>点击🌙切换深色主题</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
